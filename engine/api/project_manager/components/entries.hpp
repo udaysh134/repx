@@ -1,5 +1,7 @@
 #pragma once
 
+#include "session.hpp"
+
 
 #define FRIEND_CLASSES_ENTRIES \
     friend class Base;
@@ -17,5 +19,9 @@ struct Entries {
         FRIEND_CLASSES_ENTRIES
     
     private:
-        Base* base;
+        Session& session;
+
+    public:
+        explicit Entries(Session& owner) :
+            session(owner) {}
 };

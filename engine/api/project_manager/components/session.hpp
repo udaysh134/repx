@@ -12,10 +12,12 @@
 
 
 #define FRIEND_CLASSES_SESSION \
-    friend class Base;
+    friend class Base; \
+    friend class Entries;
 
 
 class Base;
+class Entries;
 
 struct Session {
     public:

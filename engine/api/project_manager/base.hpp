@@ -5,17 +5,21 @@
 
 
 struct Base {
-    protected:
-        virtual ~Base() = default;
-
+    private:
+        Session session;
+        
     public:
         Entries entries;
+
+        Base() :
+            session(),
+            entries(session) {}
 
         const Session::Path& path() const;
         const Session::History& history() const;
         const Session::Runtime& runtime() const;
         Session::Auth& auth() const;
 
-    private:
-        Session session;
+    protected:
+        virtual ~Base() = default;
 };
