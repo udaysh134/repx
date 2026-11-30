@@ -1,7 +1,5 @@
 #pragma once
 
-#include <string_view>
-
 #include "constants.hpp"
 
 #include "standard.hpp"

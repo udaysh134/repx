@@ -30,8 +30,8 @@ class StandardEntry final {
                     std::string _05_engine;
                     std::string _06_mode;
                     struct Project {
-                        std::string name;
-                        std::string description;
+                        std::string _01_name;
+                        std::string _02_description;
                     } _07_project;
                     struct Owner {
                         userID_t _01_uid;

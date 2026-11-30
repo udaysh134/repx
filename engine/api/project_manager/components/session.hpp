@@ -7,8 +7,11 @@
 #include "extlibs.hpp"
 #include "aliases.hpp"
 
-#include "standard.hpp"
-#include "ledger.hpp"
+#include "standard_runtime.hpp"
+#include "ledger_runtime.hpp"
+
+#include "standard_contexts.hpp"
+#include "ledger_contexts.hpp"
 
 
 #define FRIEND_CLASSES_SESSION \

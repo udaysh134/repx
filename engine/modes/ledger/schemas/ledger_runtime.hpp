@@ -1,9 +1,7 @@
 #pragma once
 
 #include <vector>
-#include <optional>
 #include <string>
-#include <cstdint>
 
 #include "aliases.hpp"
 #include "ledger_entries.hpp"
@@ -32,7 +30,7 @@ struct LedgerRuntime {
         struct Owner {
             userID_t uid;
             std::string name;
-            std::string pubKey;
+            keyPair_t pubKey;
         } owner;
         struct Settings {
             // Empty, as the schema itself is not yet decided
@@ -44,7 +42,7 @@ struct LedgerRuntime {
     struct SignersOBJ {
         userID_t uid;
         std::string name;
-        std::string pubKey;
+        keyPair_t pubKey;
         std::string role;
         bool active;
         struct Actions {

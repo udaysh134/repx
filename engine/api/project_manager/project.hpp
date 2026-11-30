@@ -1,7 +1,5 @@
 #pragma once
 
-#include <variant>
-
 #include "aliases.hpp"
 #include "constants.hpp"
 

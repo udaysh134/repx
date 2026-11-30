@@ -1,9 +1,7 @@
 #pragma once
 
 #include <vector>
-#include <optional>
 #include <string>
-#include <cstdint>
 
 #include "aliases.hpp"
 #include "standard_entries.hpp"
@@ -31,8 +29,8 @@ struct StandardRuntime {
             userID_t uid;
             std::string name;
             struct Auth {
-                std::string salt;
-                std::string hash;
+                salt_t salt;
+                hash_t hash;
             } auth;
         } owner;
         struct Settings {
