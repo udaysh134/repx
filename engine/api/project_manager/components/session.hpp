@@ -6,6 +6,7 @@
 
 #include "extlibs.hpp"
 #include "aliases.hpp"
+#include "constants.hpp"
 
 #include "standard_runtime.hpp"
 #include "ledger_runtime.hpp"

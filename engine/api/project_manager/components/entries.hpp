@@ -4,24 +4,23 @@
 
 
 #define FRIEND_CLASSES_ENTRIES \
-    friend class Base;
+    friend struct Base;
 
 
-class Base;
+struct Base;
 
 struct Entries {
     private:
+        FRIEND_CLASSES_ENTRIES
+        Session& session;
+
+    public:
         // append();
         // pop();
         // save();
         // discard();
 
-        FRIEND_CLASSES_ENTRIES
-    
     private:
-        Session& session;
-
-    public:
         explicit Entries(Session& owner) :
             session(owner) {}
 };

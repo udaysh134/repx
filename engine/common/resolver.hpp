@@ -2,15 +2,20 @@
 
 
 #define FRIEND_CLASSES_RESOLVER \
-    // friend class Base;
+    friend class Project; \
+    friend class Credential; \
+    friend struct Session;
 
 
-// class Repx;
+class Project;
+class Credential;
+struct Session;
+
 
 template <typename T>
 struct Resolver {
     protected:
         using ModeClass = T;
         
-        // FRIEND_CLASSES_RESOLVER
+        FRIEND_CLASSES_RESOLVER
 };
