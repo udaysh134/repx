@@ -6,18 +6,27 @@
 #include "lb_update.hpp"
 
 
+#define FRIEND_CLASSES_LEDGER_BASE \
+    friend class Ledger;
+
+
+class Ledger;
+
 struct LedgerBase : Base {
     public:
         LB_Info info;
         LB_Update update;
 
         
-    public:
+    private:
+        FRIEND_CLASSES_LEDGER_BASE
+
         LedgerBase() :
             Base(),
             info(*this),
             update(*this) {}
 
+    public:
         LedgerBase(const LedgerBase& other) :
             Base(other),
             info(*this),

@@ -1,7 +1,7 @@
 #pragma once
 
 
-#define FRIEND_CLASSES_LBUPDATE \
+#define FRIEND_CLASSES_LB_UPDATE \
     friend struct LedgerBase;
 
 
@@ -10,7 +10,7 @@ struct LedgerBase;
 
 struct LB_Update {
     private:
-        FRIEND_CLASSES_LBUPDATE
+        FRIEND_CLASSES_LB_UPDATE
         Base& base;
 
     public:

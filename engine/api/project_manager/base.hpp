@@ -12,7 +12,18 @@ struct Base {
 
     public:
         Entries entries;
+        const Session::Auth& auth() const;
 
+    protected:
+        Session::Auth& auth();
+        
+        const Session::Path& path() const;
+        const Session::History& history() const;
+
+        const Session::Runtime& runtime() const;
+        Session::Runtime& runtime();
+
+    protected:
         Base() :
             session(),
             entries(session) {}
@@ -35,16 +46,5 @@ struct Base {
             return *this;
         }
 
-
-        const Session::Path& path() const;
-        const Session::History& history() const;
-
-        const Session::Runtime& runtime() const;
-        Session::Runtime& runtime();
-
-        Session::Auth& auth();
-        const Session::Auth& auth() const;
-
-    protected:
         virtual ~Base() = default;
 };

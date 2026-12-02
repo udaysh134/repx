@@ -1,7 +1,7 @@
 #pragma once
 
 
-#define FRIEND_CLASSES_SBUPDATE \
+#define FRIEND_CLASSES_SB_UPDATE \
     friend struct StandardBase;
 
 
@@ -10,7 +10,7 @@ struct StandardBase;
 
 struct SB_Update {
     private:
-        FRIEND_CLASSES_SBUPDATE
+        FRIEND_CLASSES_SB_UPDATE
         Base& base;
 
     public:

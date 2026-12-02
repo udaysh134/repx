@@ -1,7 +1,7 @@
 #pragma once
 
 
-#define FRIEND_CLASSES_SBINFO \
+#define FRIEND_CLASSES_SB_INFO \
     friend struct StandardBase;
 
 
@@ -10,7 +10,7 @@ struct StandardBase;
 
 struct SB_Info {
     private:
-        FRIEND_CLASSES_SBINFO
+        FRIEND_CLASSES_SB_INFO
         Base& base;
 
     public:
