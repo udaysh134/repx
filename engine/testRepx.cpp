@@ -3,48 +3,28 @@
 int main() {
     RepX repx;
 
-    // repx.credential.authenticate.forStandard();
+    // Create Workflow
+    auto createdProj = repx.project.create(Context::Ledger::Project_Create{
+        ._01_project_name = "",
+        ._02_project_description = "",
+        ._03_owner_name = ""
+    });
+
     
-    Context::Ledger::Project_Create {
-        ._01_project_name = "",
-        ._02_project_description = "",
-        ._03_owner_name = ""
-    };
+    // Open Workflow
+    auto mode = repx.project.detectMode("PATH");
 
-    auto myProj = repx.project.create(Context::Ledger::Project_Create {
-        ._01_project_name = "",
-        ._02_project_description = "",
-        ._03_owner_name = ""
-    });
+    if(mode == Mode::STANDARD) {
+        auto mySProj = repx.project.open(Context::Standard::Project_Open{
+            ._01_path = ""
+        });
 
-    repx.credential.create(LedgerContext::Credential_Create {});
-    repx.credential.create(StandardContext::Credential_Create {
-        ._01_password = ""
-    });
+        mySProj;
+    } else if (mode == Mode::LEDGER) {
+        auto myLProj = repx.project.open(Context::Ledger::Project_Open{
+            ._01_path = ""
+        });
 
-    repx.credential.authenticate(LedgerContext::Credential_Authenticate {
-        ._01_public_key = "",
-        ._02_private_key = ""
-    });
-
-    repx.credential.authenticate(StandardContext::Credential_Authenticate {
-        ._01_password = "",
-        ._02_salt = "",
-        ._03_hash = ""
-    });
-
-
-    myProj.info.project_name();
-    myProj.info.project_description();
-    myProj.info.owner_name();
-
-    myProj.entry.append(Entry::Standard::Rep{
-        ._01_target = 123456789,
-        ._02_delta = -1,
-        ._03_reason = ""
-    });
-
-    myProj.auth().authenticate(Context::Standard::Session_Authenticate{
-        ._01_password = ""
-    });
+        myLProj;
+    }
 }

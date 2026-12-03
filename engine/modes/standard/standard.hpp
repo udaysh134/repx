@@ -16,6 +16,10 @@
     friend class Project; \
     friend class Credential;
 
+namespace Context {
+    namespace Standard = ::StandardContext;
+}
+
 
 class RepX;
 class Project;
@@ -24,7 +28,7 @@ class Credential;
 class Standard {
     private:
         struct StandardProject {
-            StandardBase create(const StandardContext::Project_Create& ctx);
+            StandardBase create(const Context::Standard::Project_Create& ctx);
             StandardBase open(const path_t& path);
         };
 
@@ -35,8 +39,8 @@ class Standard {
                 hash_t hash;
             };
         
-            Data create(const StandardContext::Credential_Create& ctx);
-            bool verify(const StandardContext::Credential_Verify& ctx);
+            Data create(const Context::Standard::Credential_Create& ctx);
+            bool verify(const Context::Standard::Credential_Verify& ctx);
         };
 
     private:

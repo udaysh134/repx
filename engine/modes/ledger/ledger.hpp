@@ -16,6 +16,10 @@
     friend class Project; \
     friend class Credential;
 
+namespace Context {
+    namespace Ledger = ::LedgerContext;
+}
+
 
 class RepX;
 class Project;
@@ -24,7 +28,7 @@ class Credential;
 class Ledger {
     private:        
         struct LedgerProject {
-            LedgerBase create(const LedgerContext::Project_Create& ctx);
+            LedgerBase create(const Context::Ledger::Project_Create& ctx);
             LedgerBase open(const path_t& path);
         };
 
@@ -34,8 +38,8 @@ class Ledger {
                 keyPair_t private_key;
             };
         
-            Data create(const LedgerContext::Credential_Create& ctx);
-            bool verify(const LedgerContext::Credential_Verify& ctx);
+            Data create(const Context::Ledger::Credential_Create& ctx);
+            bool verify(const Context::Ledger::Credential_Verify& ctx);
         };
 
     private:
