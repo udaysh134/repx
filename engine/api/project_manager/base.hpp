@@ -12,11 +12,8 @@ struct Base {
 
     public:
         Entries entries;
-        const Session::Auth& auth() const;
 
     protected:
-        Session::Auth& auth();
-        
         const Session::Path& path() const;
         const Session::History& history() const;
 

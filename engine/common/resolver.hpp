@@ -3,13 +3,11 @@
 
 #define FRIEND_CLASSES_RESOLVER \
     friend class Project; \
-    friend class Credential; \
-    friend struct Session;
+    friend class Credential;
 
 
 class Project;
 class Credential;
-struct Session;
 
 
 template <typename T>

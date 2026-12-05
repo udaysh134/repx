@@ -74,13 +74,17 @@ flowchart TD
     StdBase -->|"inherits"| Base["Base"]
     LdgBase -->|"inherits"| Base
 
+    StdBase -->|"owns"| SBAuth["SB_Auth"]
     StdBase -->|"owns"| SBInfo["SB_Info"]
     StdBase -->|"owns"| SBUpdate["SB_Update"]
+    SBAuth -->|"ref: Base&"| Base
     SBInfo -->|"ref: Base&"| Base
     SBUpdate -->|"ref: Base&"| Base
 
+    LdgBase -->|"owns"| LBAuth["LB_Auth (holds ephemeral private_key)"]
     LdgBase -->|"owns"| LBInfo["LB_Info"]
     LdgBase -->|"owns"| LBUpdate["LB_Update"]
+    LBAuth -->|"ref: Base&"| Base
     LBInfo -->|"ref: Base&"| Base
     LBUpdate -->|"ref: Base&"| Base
 
@@ -93,7 +97,6 @@ flowchart TD
     Session -->|"owns"| Path["path (std::filesystem::path)"]
     Session -->|"owns"| History["history (nlohmann::json)"]
     Session -->|"owns"| Runtime["runtime (std::variant)"]
-    Session -->|"owns"| Auth["Session::Auth"]
 
     Runtime -->|"variant"| StdRuntime["StandardRuntime"]
     Runtime -->|"variant"| LdgRuntime["LedgerRuntime"]
@@ -111,20 +114,21 @@ flowchart TD
 1. **Public API Entry Point (`RepX`):**
    - `RepX` (`engine/api/repx.hpp`) is the single top-level facade, owning `Project project` and `Credential credential`.
 2. **Compile-Time Mode Dispatch (`Resolver<T>`):**
-   - `engine/common/resolver.hpp` defines `Resolver<T>` with `protected: using ModeClass = T;` and friends `Project`, `Credential`, and `Session`.
+   - `engine/common/resolver.hpp` defines `Resolver<T>` with `protected: using ModeClass = T;` and friends `Project` and `Credential`.
    - Every context struct in `StandardContext` and `LedgerContext` inherits from `Resolver<Standard>` or `Resolver<Ledger>`.
-   - `Project`, `Credential`, and `Session::Auth` expose overloaded public methods for Standard and Ledger contexts and route them internally via private `DISPATCH_*` template methods.
+   - `Project` and `Credential` expose overloaded public methods for Standard and Ledger contexts and route them internally via private `DISPATCH_*` template methods.
    - `Project::detectMode(const path_t&)` inspects a `.repx` file to return `ModeID::STANDARD` or `ModeID::LEDGER`.
 3. **Mode Managers (`Standard` & `Ledger`):**
    - `Standard` (`engine/modes/standard/standard.hpp`) and `Ledger` (`engine/modes/ledger/ledger.hpp`) are internal mode managers friended by `RepX`, `Project`, and `Credential`.
    - Each contains private nested `Project` (`StandardProject` / `LedgerProject`) and `Credential` (`StandardCredential` / `LedgerCredential`) structs.
 4. **Project Handle, Ownership & Copy/Move Semantics (`Base`, `StandardBase`, `LedgerBase`):**
-   - `Base` (`engine/api/project_manager/base.hpp`) owns `private: Session session` and `public: Entries entries`, exposing `const Session::Auth& auth() const` publicly and `path()`, `history()`, `runtime()`, mutable `auth()` to derived classes.
+   - `Base` (`engine/api/project_manager/base.hpp`) owns `private: Session session` and `public: Entries entries`, exposing `path()`, `history()`, and `runtime()` to derived classes.
    - `Entries` (`engine/api/project_manager/components/entries.hpp`) holds `Session& session` and has a private constructor friended by `Base`.
-   - **Critical invariant:** `Base` implements custom copy/move constructors and assignment operators so `entries` always remains bound to `this->session` rather than `other.session`. `StandardBase` and `LedgerBase` follow the same pattern for their `info` (`SB_Info`/`LB_Info`) and `update` (`SB_Update`/`LB_Update`) members, which hold `Base& base`.
+   - **Critical invariant:** `Base` implements custom copy/move constructors and assignment operators so `entries` always remains bound to `this->session` rather than `other.session`. `StandardBase` and `LedgerBase` follow the same pattern for `auth` (`SB_Auth`/`LB_Auth`), `info` (`SB_Info`/`LB_Info`), and `update` (`SB_Update`/`LB_Update`), which hold `Base& base` (with `LedgerBase` also copying/moving `LB_Auth::private_key`).
    - `StandardBase` and `LedgerBase` have private default constructors friended by `Standard` and `Ledger` so callers can only obtain project handles through `Project::create` / `Project::open`.
-5. **Session & State (`Session`, `*Runtime`, `*Entry`):**
-   - `Session` (`engine/api/project_manager/components/session.hpp`) holds `path`, `history` (`Json`), `runtime` (`std::variant<StandardRuntime, LedgerRuntime>`), and `Session::Auth`.
+5. **Session, Auth & State (`Session`, `SB_Auth`/`LB_Auth`, `*Runtime`, `*Entry`):**
+   - `Session` (`engine/api/project_manager/components/session.hpp`) holds `path`, `history` (`Json`), and `runtime` (`std::variant<StandardRuntime, LedgerRuntime>`).
+   - `SB_Auth` (`engine/modes/standard/project/sb_auth.hpp`) and `LB_Auth` (`engine/modes/ledger/project/lb_auth.hpp`) expose `authenticate()`, `unauthenticate()`, `isAuthenticated()`, and `getAuthUser()` as member objects on `StandardBase` and `LedgerBase`; `LB_Auth` also holds the ephemeral session `private_key` in memory for signing Ledger entries.
    - `StandardEntry` and `LedgerEntry` are non-instantiable (`= delete`) namespaces-as-classes containing entry structs. Each entry struct separates public user-input fields from `private: struct Internal` (fields populated by the engine: `id`, `timestamp`, `type`, `author`, and in Ledger mode `prevHash`, `hash`, `sig`), currently friended by `RepX`.
 6. **Role & Reputation Operations (`engine/user.hpp` — Placeholder):**
    - `User` drafts `Owner`, `Admin`, and `Subject` operations. It is planned to be implemented separately for Standard and Ledger modes and embedded in `StandardBase` and `LedgerBase`.
@@ -141,6 +145,7 @@ flowchart TD
 - **Self-generated keys & public-key enrollment (Ledger mode):** Owners and admins generate their own keypairs (`Credential::create`); `GENESIS` and `ADMIN_ASSIGN` record only public keys (`pubKey`).
 - **Partial object patching for updates:** `PROJECT_UPDATE` and `CONFIG_UPDATE` patch fields rather than replacing full state objects.
 - **Mode-scoped project handles:** `StandardBase` and `LedgerBase` expose only the operations and metadata valid for their respective mode.
+- **Mode-scoped authentication:** Authentication belongs to each mode (`SB_Auth` on `StandardBase`, `LB_Auth` on `LedgerBase`, with `LB_Auth` holding the ephemeral session signing key in memory), rather than `Base` / `Session`. `Entries` stays a mode-agnostic staging/persistence buffer gated by the mode layer (`*Auth` / `User`), so future modes without auth are not forced into an auth gate.
 - **Engine-owned customizable export:** Exporting reports/leaderboards (Markdown, PDF, Excel, CSV, image, etc.) with user-customizable data selection is a planned responsibility of `engine/`.
 
 ### Unresolved / Open Areas

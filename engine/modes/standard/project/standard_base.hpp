@@ -2,6 +2,7 @@
 
 #include "base.hpp"
 
+#include "sb_auth.hpp"
 #include "sb_info.hpp"
 #include "sb_update.hpp"
 
@@ -14,6 +15,8 @@ class Standard;
 
 struct StandardBase : Base {
     public:
+        SB_Auth auth;
+        
         SB_Info info;
         SB_Update update;
 
@@ -23,17 +26,20 @@ struct StandardBase : Base {
 
         StandardBase() :
             Base(),
+            auth(*this),
             info(*this),
             update(*this) {}
 
     public:
         StandardBase(const StandardBase& other) :
             Base(other),
+            auth(*this),
             info(*this),
             update(*this) {}
 
         StandardBase(StandardBase&& other) :
             Base(static_cast<Base&&>(other)),
+            auth(*this),
             info(*this),
             update(*this) {}
 
