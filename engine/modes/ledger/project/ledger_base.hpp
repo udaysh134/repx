@@ -5,6 +5,7 @@
 #include "lb_auth.hpp"
 #include "lb_info.hpp"
 #include "lb_update.hpp"
+#include "lb_user.hpp"
 
 
 #define FRIEND_CLASSES_LEDGER_BASE \
@@ -15,10 +16,14 @@ class Ledger;
 
 struct LedgerBase : Base {
     public:
-        LB_Auth auth;
-        
         LB_Info info;
         LB_Update update;
+
+        LB_Auth auth;
+        LB_User user;
+
+        // archive();
+        // unarchive();
 
         
     private:
@@ -26,22 +31,25 @@ struct LedgerBase : Base {
 
         LedgerBase() :
             Base(),
-            auth(*this),
             info(*this),
-            update(*this) {}
+            update(*this),
+            auth(*this),
+            user(*this) {}
 
     public:
         LedgerBase(const LedgerBase& other) :
             Base(other),
-            auth(*this, other.auth.private_key),
             info(*this),
-            update(*this) {}
+            update(*this),
+            auth(*this, other.auth.private_key),
+            user(*this) {}
 
         LedgerBase(LedgerBase&& other) :
             Base(static_cast<Base&&>(other)),
-            auth(*this, std::move(other.auth.private_key)),
             info(*this),
-            update(*this) {}
+            update(*this),
+            auth(*this, std::move(other.auth.private_key)),
+            user(*this) {}
 
         LedgerBase& operator=(const LedgerBase& other) {
             if (this != &other) {

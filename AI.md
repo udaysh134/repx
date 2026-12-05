@@ -30,6 +30,7 @@
 | `src/tui/` | Pre-engine Windows Console/COM terminal UI (v0.1.0–v0.2.0) | **Decoupled from `engine/`; paused** until Engine/API is ready |
 | `src/cli/`, `src/gui/` | `.gitkeep` placeholders for future interfaces | Future consumers of `engine/` |
 | `README.md`, `STRUCTURE.md`, `Makefile` | Older project docs and TUI build config referencing `src/engine/`, `src/interfaces/tui/`, `repboard.json` | **Outdated**; intentionally left unupdated during Engine/API phase |
+| `PLANS.md` | Planned Engine/API designs not yet implemented (e.g., table-driven permission system, export, crypto) | **Active planning reference** |
 
 ---
 
@@ -42,7 +43,8 @@ RepX is in **Engine/API design and declaration**. Development proceeds increment
 | Ledger & Standard JSONC schemas (`prototype/`) | **Designed** | Stabilized reference schemas for entries, runtime state, and canonical strings |
 | Public API & Mode headers (`engine/api/`, `engine/common/`, `engine/modes/`) | **Declared only** | Header-only C++20 structs/classes; no `.cpp` implementations exist yet |
 | `engine/testRepx.cpp` | **Sketch** | Non-compiling/unlinked usage sketch for `create` and `open` workflows |
-| `engine/user.hpp` | **Placeholder** | Draft `User` (`Owner`, `Admin`, `Subject`) not yet integrated into `StandardBase`/`LedgerBase` |
+| `engine/user.hpp` | **Obsolete draft** | Early `User` draft retained temporarily; superseded by `SB_User` and `LB_User` |
+| Role & permission enforcement (`SB_User` / `LB_User` methods, policy tables) | **Commented placeholders** | `SB_User` / `LB_User` (`Owner`, `Admin`, `Subject`, `rename`) declared on `*Base`; permission rules not yet implemented |
 | Entry serialization, replay, crypto, file I/O | **Not implemented** | No `.cpp` files in `engine/` |
 | Report / leaderboard export (`leaderboard.md`, PDF, Excel, CSV, image) | **Planned** | Intended to live in `engine/` with customizable data export |
 | `src/tui/` integration with `engine/` | **Not integrated** | `src/tui/` predates `engine/` and uses its own standalone structure |
@@ -77,16 +79,20 @@ flowchart TD
     StdBase -->|"owns"| SBAuth["SB_Auth"]
     StdBase -->|"owns"| SBInfo["SB_Info"]
     StdBase -->|"owns"| SBUpdate["SB_Update"]
+    StdBase -->|"owns"| SBUser["SB_User (Owner, Admin, Subject)"]
     SBAuth -->|"ref: Base&"| Base
     SBInfo -->|"ref: Base&"| Base
     SBUpdate -->|"ref: Base&"| Base
+    SBUser -->|"ref: Base&"| Base
 
     LdgBase -->|"owns"| LBAuth["LB_Auth (holds ephemeral private_key)"]
     LdgBase -->|"owns"| LBInfo["LB_Info"]
     LdgBase -->|"owns"| LBUpdate["LB_Update"]
+    LdgBase -->|"owns"| LBUser["LB_User (Owner, Admin, Subject)"]
     LBAuth -->|"ref: Base&"| Base
     LBInfo -->|"ref: Base&"| Base
     LBUpdate -->|"ref: Base&"| Base
+    LBUser -->|"ref: Base&"| Base
 
     %% Base -> Session & Entries
     Base -->|"owns (private)"| Session["Session"]
@@ -103,10 +109,6 @@ flowchart TD
 
     StdRuntime -->|"buffers uncommitted"| StdEntry["StandardEntry::Variants"]
     LdgRuntime -->|"buffers uncommitted"| LdgEntry["LedgerEntry::Variants"]
-
-    %% Planned / Placeholder
-    UserPlaceholder["User (engine/user.hpp) [Placeholder]"] -.->|"planned per-mode integration"| StdBase
-    UserPlaceholder -.->|"planned per-mode integration"| LdgBase
 ```
 
 ### Architectural Explanation
@@ -124,14 +126,15 @@ flowchart TD
 4. **Project Handle, Ownership & Copy/Move Semantics (`Base`, `StandardBase`, `LedgerBase`):**
    - `Base` (`engine/api/project_manager/base.hpp`) owns `private: Session session` and `public: Entries entries`, exposing `path()`, `history()`, and `runtime()` to derived classes.
    - `Entries` (`engine/api/project_manager/components/entries.hpp`) holds `Session& session` and has a private constructor friended by `Base`.
-   - **Critical invariant:** `Base` implements custom copy/move constructors and assignment operators so `entries` always remains bound to `this->session` rather than `other.session`. `StandardBase` and `LedgerBase` follow the same pattern for `auth` (`SB_Auth`/`LB_Auth`), `info` (`SB_Info`/`LB_Info`), and `update` (`SB_Update`/`LB_Update`), which hold `Base& base` (with `LedgerBase` also copying/moving `LB_Auth::private_key`).
+   - **Critical invariant:** `Base` implements custom copy/move constructors and assignment operators so `entries` always remains bound to `this->session` rather than `other.session`. `StandardBase` and `LedgerBase` follow the same pattern for `auth` (`SB_Auth`/`LB_Auth`), `info` (`SB_Info`/`LB_Info`), `update` (`SB_Update`/`LB_Update`), and `user` (`SB_User`/`LB_User`), which hold `Base& base` (with `LedgerBase` also copying/moving `LB_Auth::private_key`).
    - `StandardBase` and `LedgerBase` have private default constructors friended by `Standard` and `Ledger` so callers can only obtain project handles through `Project::create` / `Project::open`.
 5. **Session, Auth & State (`Session`, `SB_Auth`/`LB_Auth`, `*Runtime`, `*Entry`):**
    - `Session` (`engine/api/project_manager/components/session.hpp`) holds `path`, `history` (`Json`), and `runtime` (`std::variant<StandardRuntime, LedgerRuntime>`).
    - `SB_Auth` (`engine/modes/standard/project/sb_auth.hpp`) and `LB_Auth` (`engine/modes/ledger/project/lb_auth.hpp`) expose `authenticate()`, `unauthenticate()`, `isAuthenticated()`, and `getAuthUser()` as member objects on `StandardBase` and `LedgerBase`; `LB_Auth` also holds the ephemeral session `private_key` in memory for signing Ledger entries.
    - `StandardEntry` and `LedgerEntry` are non-instantiable (`= delete`) namespaces-as-classes containing entry structs. Each entry struct separates public user-input fields from `private: struct Internal` (fields populated by the engine: `id`, `timestamp`, `type`, `author`, and in Ledger mode `prevHash`, `hash`, `sig`), currently friended by `RepX`.
-6. **Role & Reputation Operations (`engine/user.hpp` — Placeholder):**
-   - `User` drafts `Owner`, `Admin`, and `Subject` operations. It is planned to be implemented separately for Standard and Ledger modes and embedded in `StandardBase` and `LedgerBase`.
+6. **Role, Reputation & Lifecycle Operations (`SB_User`/`LB_User`, `StandardBase`/`LedgerBase`):**
+   - `SB_User` (`engine/modes/standard/project/sb_user.hpp`) and `LB_User` (`engine/modes/ledger/project/lb_user.hpp`) expose `owner`, `admin`, `subject` sub-objects (each holding `Base& base`) and universal `rename()` (currently commented-out method placeholders, pending mode-scoped permission enforcement).
+   - `StandardBase` and `LedgerBase` declare `archive()` and `unarchive()` placeholders directly on the mode base (rather than `Base` or `*Update`) so project archival stays mode-scoped and directly callable on an opened project.
 
 ---
 

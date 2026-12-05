@@ -5,6 +5,7 @@
 #include "sb_auth.hpp"
 #include "sb_info.hpp"
 #include "sb_update.hpp"
+#include "sb_user.hpp"
 
 
 #define FRIEND_CLASSES_STANDARD_BASE \
@@ -15,10 +16,14 @@ class Standard;
 
 struct StandardBase : Base {
     public:
-        SB_Auth auth;
-        
         SB_Info info;
         SB_Update update;
+
+        SB_Auth auth;
+        SB_User user;
+
+        // archive();
+        // unarchive();
 
 
     private:
@@ -26,22 +31,25 @@ struct StandardBase : Base {
 
         StandardBase() :
             Base(),
-            auth(*this),
             info(*this),
-            update(*this) {}
+            update(*this),
+            auth(*this),
+            user(*this) {}
 
     public:
         StandardBase(const StandardBase& other) :
             Base(other),
-            auth(*this),
             info(*this),
-            update(*this) {}
+            update(*this),
+            auth(*this),
+            user(*this) {}
 
         StandardBase(StandardBase&& other) :
             Base(static_cast<Base&&>(other)),
-            auth(*this),
             info(*this),
-            update(*this) {}
+            update(*this),
+            auth(*this),
+            user(*this) {}
 
         StandardBase& operator=(const StandardBase& other) {
             if (this != &other) Base::operator=(other);
