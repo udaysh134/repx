@@ -79,6 +79,21 @@ IMPORTANT NOTES
 - This file is for architectural memory - not activity tracking.
 - Never modify or remove this guidelines section.
 -->
+## 🗞️ Dec 05, 2026 - Saturday
+#### [Uday](https://github.com/udaysh134)
+- Replaced automatic runtime mode switching in project opening with explicit mode detection and overloaded create and open entry points returning StandardBase or LedgerBase.
+- Established EntOPS with mode-specific Standard and Ledger schemas, separating public user payloads from private engine-managed internals and hiding internal Variants aliases.
+- Extracted authentication out of Session and Base into mode-specific SB_Auth and LB_Auth utilities, keeping ephemeral session signing keys in LB_Auth while leaving Entries as a mode-agnostic staging buffer.
+- Migrated draft User operations into mode-scoped SB_User and LB_User components, moved archive and unarchive directly onto mode bases, and added read-only state and history accessors on StandardBase and LedgerBase.
+- Resolved the uncommitted-buffer conflict for runtime state and exports by adopting replay-based reconstruction on pop or discard and committed-state-by-default export behavior.
+- Planned table-driven RBAC permissions with target scopes, mandatory Rulesets for reputation entries, optional Category Profiling separated from leaderboard scoring, and customizable export pipelines.
+- Consolidated architectural onboarding, future plans, and historical milestones across AI.md, PLANS.md, Checkpoint #3, and Checkpoint #4.
+
+`Reason` : Compile-time C++ return-type constraints prevented dynamic mode switching on open, while keeping auth, user operations, and lifecycle rules inside Base or Session coupled future modes to assumptions that are not universal. Additionally, uncommitted session entries risked leaving stale runtime state or producing misleading exports if discarded later.
+
+`Impact` : The Engine API now has a clean, reference-safe inheritance and composition boundary between Base, Session, Entries, and mode-specific StandardBase and LedgerBase handles, along with clear architectural direction for permissions, Rulesets, Category Profiling, and exports.
+
+
 ## 🗞️ May 19, 2026 - Tuesday
 #### [Uday](https://github.com/udaysh134)
 - Finalized the first stable prototype architecture for RepX LEDGER mode after multiple iterations of schema redesign and replay-model refinement.
