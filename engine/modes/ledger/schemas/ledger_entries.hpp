@@ -7,10 +7,12 @@
 
 
 #define FRIEND_CLASSES_LEDGER_ENTRY \
-    friend class RepX;
+    friend class RepX; \
+    friend struct LedgerRuntime;
 
 
 class RepX;
+struct LedgerRuntime;
 
 class LedgerEntry final {
     LedgerEntry() = delete;
@@ -351,7 +353,7 @@ class LedgerEntry final {
         };
 
         
-    public:
+    private:
         using Variants = std::variant<
             Genesis,
             SubjectCreate,

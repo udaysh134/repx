@@ -7,10 +7,12 @@
 
 
 #define FRIEND_CLASSES_STANDARD_ENTRY \
-    friend class RepX;
+    friend class RepX; \
+    friend struct StandardRuntime;
 
 
 class RepX;
+struct StandardRuntime;
 
 class StandardEntry final {
     StandardEntry() = delete;
@@ -305,7 +307,7 @@ class StandardEntry final {
         };
 
 
-    public:
+    private:
         using Variants = std::variant<
             Genesis,
             SubjectCreate,
