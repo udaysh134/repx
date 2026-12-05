@@ -16,6 +16,9 @@ class Ledger;
 
 struct LedgerBase : Base {
     public:
+        const LedgerRuntime& state() const;
+        const Session::History& history() const;
+
         LB_Info info;
         LB_Update update;
 

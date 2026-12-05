@@ -124,7 +124,8 @@ flowchart TD
    - `Standard` (`engine/modes/standard/standard.hpp`) and `Ledger` (`engine/modes/ledger/ledger.hpp`) are internal mode managers friended by `RepX`, `Project`, and `Credential`.
    - Each contains private nested `Project` (`StandardProject` / `LedgerProject`) and `Credential` (`StandardCredential` / `LedgerCredential`) structs.
 4. **Project Handle, Ownership & Copy/Move Semantics (`Base`, `StandardBase`, `LedgerBase`):**
-   - `Base` (`engine/api/project_manager/base.hpp`) owns `private: Session session` and `public: Entries entries`, exposing `path()`, `history()`, and `runtime()` to derived classes.
+   - `Base` (`engine/api/project_manager/base.hpp`) owns `private: Session session` and `public: Entries entries`, exposing `path()`, `history()`, and `runtime()` as `protected` accessors to derived classes.
+   - `StandardBase` and `LedgerBase` expose public read-only `state()` (`const StandardRuntime&` / `const LedgerRuntime&`, unwrapping `Base::runtime()`'s `std::variant`) and `history()` (`const Session::History&`).
    - `Entries` (`engine/api/project_manager/components/entries.hpp`) holds `Session& session` and has a private constructor friended by `Base`.
    - **Critical invariant:** `Base` implements custom copy/move constructors and assignment operators so `entries` always remains bound to `this->session` rather than `other.session`. `StandardBase` and `LedgerBase` follow the same pattern for `auth` (`SB_Auth`/`LB_Auth`), `info` (`SB_Info`/`LB_Info`), `update` (`SB_Update`/`LB_Update`), and `user` (`SB_User`/`LB_User`), which hold `Base& base` (with `LedgerBase` also copying/moving `LB_Auth::private_key`).
    - `StandardBase` and `LedgerBase` have private default constructors friended by `Standard` and `Ledger` so callers can only obtain project handles through `Project::create` / `Project::open`.

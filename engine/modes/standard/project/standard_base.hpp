@@ -16,6 +16,9 @@ class Standard;
 
 struct StandardBase : Base {
     public:
+        const StandardRuntime& state() const;
+        const Session::History& history() const;
+
         SB_Info info;
         SB_Update update;
 
