@@ -533,3 +533,11 @@ files:
     description: "Concludes the API investigation by outlining how mode-aware project opening returns the appropriate Project interface, coordinating mode-specific extensions for maintainers and API users."
     status: "Superseded"
     date: "25-10-2026"
+  manual-mode-project-opening.png:
+    description: "Concludes that automatic runtime mode switching for open() is not viable due to C++ static return-type constraints, establishing the manual mode-detection and conditional branching workflow (if/else, switch) for opening mode-specific projects."
+    status: "Implemented"
+    date: "05-12-2026"
+  project-export-utility-design.png:
+    description: "Defines the design and parameter surface for the Project Export utility, organizing exports into entries (system and data), leaderboard, ruleset, categories, and all (MINIMAL, DETAILED) with configurable output flags."
+    status: "Finalized"
+    date: "05-12-2026"
