@@ -45,7 +45,26 @@ Provide a dynamic, mode-modular permission validation system so operations (such
 
 ---
 
-## 2. Other Planned Engine / API Milestones
+## 2. Rulesets & Category Profiling
+
+### Rulesets (Required for `REP`)
+- **Purpose:** Prevent arbitrary or vague `REP` entries by anchoring every `+1` / `-1` reputation delta to a pre-defined `POSITIVE` or `NEGATIVE` rule (`ruleId`), while keeping `reason` for specific event context.
+- **Project Invariant:** At least one positive rule and one negative rule must exist before `REP` entries can be recorded (enforced at project creation or prior to first `REP`).
+- **Planned Engine/Schema Additions:**
+  - Rule lifecycle entries (e.g., `RULE_CREATE`, `RULE_DEACTIVATE`, `RULE_REACTIVATE` or `RULESET_UPDATE`) in `StandardEntry` / `LedgerEntry` and `canonicalStrings.jsonc`.
+  - `rules` collection in `StandardRuntime` / `LedgerRuntime` (`id`, `name`, `description`, `direction`, `active`).
+  - `ruleId` field on `REP` entries, validated on `append`/`replay` (rule must exist, be active, and match `delta` direction).
+
+### Category Profiling (Optional Qualitative Traits)
+- **Purpose:** Allow owners/admins to rate subjects (`1–5` stars, or `0` for unrated) across qualitative categories (e.g., *Creativity*, *Hard-working*, *Carelessness*) with `POSITIVE` (`↑`) or `NEGATIVE` (`↓`) display polarity.
+- **Separation from Leaderboard:** Category ratings **do not** affect the numeric leaderboard score or `A–E` grade, keeping leaderboard rankings free of subjective rating bias.
+- **Planned Semantics:**
+  - **Optional:** Projects may have zero categories; unrated categories display as unrated (`0` / `—`).
+  - **Latest-value-wins (no time expiration):** Updated via append-only `CATEGORY_RATE` entries (preserving full audit history of who rated what and when without clock-dependent state).
+
+---
+
+## 3. Other Planned Engine / API Milestones
 
 - **Role & Lifecycle Implementation:** Implement `SB_User` / `LB_User` (`Owner`, `Admin`, `Subject`, `rename`) and `StandardBase` / `LedgerBase` (`archive`, `unarchive` enforcing the two-archive lifetime rule).
 - **Cryptographic Layer:** Finalize C++ libraries for SHA-256 + Ed25519 (Ledger mode) and password hashing (Standard mode).
