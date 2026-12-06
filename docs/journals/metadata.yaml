@@ -541,3 +541,15 @@ files:
     description: "Defines the design and parameter surface for the Project Export utility, organizing exports into entries (system and data), leaderboard, ruleset, categories, and all (MINIMAL, DETAILED) with configurable output flags."
     status: "Finalized"
     date: "05-12-2026"
+  ruleset-inclusion-1.png:
+    description: "Establishes the prerequisites and invariants for integrating Rulesets into RepX, defining permanent rule history, separate Ruleset IDs (rid), binding REP entries to rule polarity instead of raw deltas, and requiring rulesets before reputation entries can be created."
+    status: "Finalized"
+    date: "06-12-2026"
+  ruleset-inclusion-2.png:
+    description: "Defines the entry-type schemas for RULESET_CREATE and RULESET_DEACTIVATE, specifying rule metadata (rid, title, description, polarity), target referencing, reasoning, authorship, and hash-chain/signature fields."
+    status: "Implemented"
+    date: "06-12-2026"
+  ruleset-inclusion-3.png:
+    description: "Defines the RULESET_REACTIVATE entry schema and the runtime Ruleset object structure, including active state, entry ID references (reference), authorship, and createdAt/lastUsedAt timestamps."
+    status: "Implemented"
+    date: "06-12-2026"
