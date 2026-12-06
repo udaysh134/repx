@@ -184,17 +184,23 @@
     "stats": {
         "users": {
             "admins": {
-                "activeAdmins": 2,
-                "deadAdmins": 0
+                "active": 2,
+                "dead": 0
             },
             "subjects": {
-                "activeSubs": 2,
-                "deadSubs": 1
+                "active": 2,
+                "dead": 1
             }
         },
         "rulesets": {
-            "positive": 1,
-            "negative": 1
+            "positive": {
+                "active": 4,
+                "dead": 1
+            },
+            "negative": {
+                "active": 2,
+                "dead": 0
+            }
         },
         "entries": {
             "sysEntries": 12,
