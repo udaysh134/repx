@@ -47,11 +47,27 @@ struct LedgerRuntime {
         bool active;
         struct Actions {
             std::vector<entryID_t> sysActs;
-            std::vector<entryID_t> datActs;
+            struct DatActs {
+                std::vector<entryID_t> positive;
+                std::vector<entryID_t> negative;
+            } datActs;
             reps_t repsGiven;
         } actions;
+        userID_t author;
         timeMS_t createdAt;
         timeMS_t modifiedAt;
+    };
+
+    struct RulesetsOBJ {
+        ruleID_t rid;
+        std::string polarity;
+        std::string title;
+        std::string description;
+        bool active;
+        std::vector<entryID_t> reference;
+        userID_t author;
+        timeMS_t createdAt;
+        timeMS_t lastUsedAt;
     };
 
     struct SubjectsOBJ {
@@ -66,8 +82,12 @@ struct LedgerRuntime {
         bool active;
         struct History {
             std::vector<entryID_t> sys;
-            std::vector<entryID_t> data;
+            struct Data {
+                std::vector<entryID_t> positive;
+                std::vector<entryID_t> negative;
+            } data;
         } history;
+        userID_t author;
         timeMS_t createdAt;
         timeMS_t modifiedAt;
     };
@@ -75,17 +95,30 @@ struct LedgerRuntime {
     struct Stats {
         struct Users {
             struct Admins {
-                count_t activeAdmins;
-                count_t deadAdmins;
+                count_t active;
+                count_t dead;
             } admins;
             struct Subjects {
-                count_t activeSubs;
-                count_t deadSubs;
+                count_t active;
+                count_t dead;
             } subjects;
         } users;
+        struct Rulesets {
+            struct Positive {
+                count_t active;
+                count_t dead;
+            } positive;
+            struct Negative {
+                count_t active;
+                count_t dead;
+            } negative;
+        } rulesets;
         struct Entries {
             count_t sysEntries;
-            count_t datEntries;
+            struct DatEntries {
+                count_t positive;
+                count_t negative;
+            } datEntries;
             count_t ownerEntries;
             count_t adminEntries;
         } entries;
@@ -97,6 +130,7 @@ struct LedgerRuntime {
     Session session;
     Meta meta;
     std::vector<SignersOBJ> signers;
+    std::vector<RulesetsOBJ> rulesets;
     std::vector<SubjectsOBJ> subjects;
     Stats stats;
     std::vector<LedgerEntry::Variants> entries;

@@ -150,6 +150,7 @@ flowchart TD
 - **Partial object patching for updates:** `PROJECT_UPDATE` and `CONFIG_UPDATE` patch fields rather than replacing full state objects.
 - **Mode-scoped project handles:** `StandardBase` and `LedgerBase` expose only the operations and metadata valid for their respective mode.
 - **Mode-scoped authentication:** Authentication belongs to each mode (`SB_Auth` on `StandardBase`, `LB_Auth` on `LedgerBase`, with `LB_Auth` holding the ephemeral session signing key in memory), rather than `Base` / `Session`. `Entries` stays a mode-agnostic staging/persistence buffer gated by the mode layer (`*Auth` / `User`), so future modes without auth are not forced into an auth gate.
+- **Ruleset-bound `REP` entries:** `REP` entries bind to a permanent Ruleset ID (`ruleID_t` / `rid`) rather than raw `delta` values; polarity (`POSITIVE` / `NEGATIVE`, +1 / -1) is resolved from the referenced ruleset (`RULESET_CREATE`, `RULESET_DEACTIVATE`, `RULESET_REACTIVATE`), and `Runtime` tracks `rulesets` alongside `positive`/`negative` action/history/stat splits and `active`/`dead` counts.
 - **Engine-owned customizable export:** Exporting reports/leaderboards (Markdown, PDF, Excel, CSV, image, etc.) with user-customizable data selection is a planned responsibility of `engine/`.
 
 ### Unresolved / Open Areas

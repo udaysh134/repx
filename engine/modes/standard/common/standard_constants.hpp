@@ -19,12 +19,20 @@ namespace StandardConstant {
         inline constexpr char C = 'C';
         inline constexpr char D = 'D';
     }
+
+    namespace Polarity {
+        inline constexpr std::string_view POSITIVE = "POSITIVE";
+        inline constexpr std::string_view NEGATIVE = "NEGATIVE";
+    }
     
     namespace Entry {
         inline constexpr std::string_view GENESIS = "GENESIS";
         inline constexpr std::string_view SUBJECT_CREATE = "SUBJECT_CREATE";
         inline constexpr std::string_view SUBJECT_DEACTIVATE = "SUBJECT_DEACTIVATE";
         inline constexpr std::string_view SUBJECT_REACTIVATE = "SUBJECT_REACTIVATE";
+        inline constexpr std::string_view RULESET_CREATE = "RULESET_CREATE";
+        inline constexpr std::string_view RULESET_DEACTIVATE = "RULESET_DEACTIVATE";
+        inline constexpr std::string_view RULESET_REACTIVATE = "RULESET_REACTIVATE";
         inline constexpr std::string_view REP = "REP";
         inline constexpr std::string_view ADMIN_ASSIGN = "ADMIN_ASSIGN";
         inline constexpr std::string_view ADMIN_REVOKE = "ADMIN_REVOKE";

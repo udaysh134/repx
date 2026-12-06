@@ -103,10 +103,67 @@ class StandardEntry final {
                 };
         };
 
+        struct RulesetCreate {
+            public:
+                std::string _01_polarity;
+                std::string _02_title;
+                std::string _03_description;
+
+            private:
+                FRIEND_CLASSES_STANDARD_ENTRY
+
+                struct Internal {
+                    entryID_t _01_id;
+                    timeMS_t _02_timestamp;
+                    std::string _03_type;
+                    ruleID_t _04_rid;
+                    std::string _05_polarity;
+                    std::string _06_title;
+                    std::string _07_description;
+                    userID_t _08_author;
+                };
+        };
+
+        struct RulesetDeactivate {
+            public:
+                ruleID_t _01_target;
+                std::string _02_reason;
+
+            private:
+                FRIEND_CLASSES_STANDARD_ENTRY
+
+                struct Internal {
+                    entryID_t _01_id;
+                    timeMS_t _02_timestamp;
+                    std::string _03_type;
+                    ruleID_t _04_target;
+                    std::string _05_reason;
+                    userID_t _06_author;
+                };
+        };
+
+        struct RulesetReactivate {
+            public:
+                ruleID_t _01_target;
+                std::string _02_reason;
+
+            private:
+                FRIEND_CLASSES_STANDARD_ENTRY
+
+                struct Internal {
+                    entryID_t _01_id;
+                    timeMS_t _02_timestamp;
+                    std::string _03_type;
+                    ruleID_t _04_target;
+                    std::string _05_reason;
+                    userID_t _06_author;
+                };
+        };
+
         struct Rep {
             public:
                 userID_t _01_target;
-                delta_t _02_delta;
+                ruleID_t _02_rid;
                 std::string _03_reason;
 
             private:
@@ -117,7 +174,7 @@ class StandardEntry final {
                     timeMS_t _02_timestamp;
                     std::string _03_type;
                     userID_t _04_target;
-                    delta_t _05_delta;
+                    ruleID_t _05_rid;
                     std::string _06_reason;
                     userID_t _07_author;
                 };
@@ -313,6 +370,9 @@ class StandardEntry final {
             SubjectCreate,
             SubjectDeactivate,
             SubjectReactivate,
+            RulesetCreate,
+            RulesetDeactivate,
+            RulesetReactivate,
             Rep,
             AdminAssign,
             AdminRevoke,
