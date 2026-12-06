@@ -542,9 +542,9 @@ files:
     status: "Finalized"
     date: "05-12-2026"
   ruleset-inclusion-1.png:
-    description: "Establishes the prerequisites and invariants for integrating Rulesets into RepX, defining permanent rule history, separate Ruleset IDs (rid), binding REP entries to rule polarity instead of raw deltas, and requiring rulesets before reputation entries can be created."
     status: "Finalized"
     date: "06-12-2026"
+    featured: "Establishes the prerequisites and invariants for integrating Rulesets into RepX, defining permanent rule history, separate Ruleset IDs (rid), binding REP entries to rule polarity instead of raw deltas, and requiring rulesets before reputation entries can be created."
   ruleset-inclusion-2.png:
     description: "Defines the entry-type schemas for RULESET_CREATE and RULESET_DEACTIVATE, specifying rule metadata (rid, title, description, polarity), target referencing, reasoning, authorship, and hash-chain/signature fields."
     status: "Implemented"
