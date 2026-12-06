@@ -60,14 +60,49 @@
         "author": 1
     },
 
-    // REP ---------------------------------------- >>
+    // RULESET_CREATE ---------------------------------------- >>
 
     {
         "id": 4,
         "timestamp": 1778936523123,
+        "type": "RULESET_CREATE",
+        "rid": 1,
+        "polarity": "POSITIVE",
+        "title": "Good Behaviour",
+        "description": "Be respectful",
+        "author": 2
+    },
+
+    // RULESET_DEACTIVATE ---------------------------------------- >>
+
+    {
+        "id": 5,
+        "timestamp": 1778936523123,
+        "type": "RULESET_DEACTIVATE",
+        "target": 1,
+        "reason": "No more needed",
+        "author": 3
+    },
+
+    // RULESET_REACTIVATE ---------------------------------------- >>
+
+    {
+        "id": 6,
+        "timestamp": 1778936523123,
+        "type": "RULESET_REACTIVATE",
+        "target": 1,
+        "reason": "Done by mistake",
+        "author": 2
+    },
+
+    // REP ---------------------------------------- >>
+
+    {
+        "id": 7,
+        "timestamp": 1778936523123,
         "type": "REP",
         "target": 2,
-        "delta": 1,
+        "rid": 1,
         "reason": "Completed task",
         "author": 1
     },
@@ -75,7 +110,7 @@
     // ADMIN_ASSIGN ---------------------------------------- >>
 
     {
-        "id": 5,
+        "id": 8,
         "timestamp": 1778936523123,
         "type": "ADMIN_ASSIGN",
         "admin": {
@@ -93,7 +128,7 @@
     // ADMIN_REVOKE ---------------------------------------- >>
 
     {
-        "id": 6,
+        "id": 9,
         "timestamp": 1778936523123,
         "type": "ADMIN_REVOKE",
         "target": 3,
@@ -104,7 +139,7 @@
     // ADMIN_RESTORE ---------------------------------------- >>
 
     {
-        "id": 7,
+        "id": 10,
         "timestamp": 1778936523123,
         "type": "ADMIN_RESTORE",
         "target": 3,
@@ -115,11 +150,11 @@
     // USER_RENAME ---------------------------------------- >>
 
     {
-        "id": 8,
+        "id": 11,
         "timestamp": 1778936523123,
         "type": "USER_RENAME",
         "target": 2,
-        "name": "Spider Man",
+        "new": "Spider Man",
         "reason": "User requested their name to be changed.",
         "author": 3
     },
@@ -127,7 +162,7 @@
     // CHANGE_PASS ---------------------------------------- >>
 
     {
-        "id": 9,
+        "id": 12,
         "timestamp": 1778936523123,
         "type": "CHANGE_PASS",
         "target": 3,
@@ -142,7 +177,7 @@
     // PROJECT_UPDATE ---------------------------------------- >>
 
     {
-        "id": 10,
+        "id": 13,
         "timestamp": 1778936523123,
         "type": "PROJECT_UPDATE",
         "project": {
@@ -156,7 +191,7 @@
     // CONFIG_UPDATE ---------------------------------------- >>
 
     {
-        "id": 11,
+        "id": 14,
         "timestamp": 1778936523123,
         "type": "CONFIG_UPDATE",
         "config": {},
@@ -167,7 +202,7 @@
     // ARCHIVE ---------------------------------------- >>
 
     {
-        "id": 12,
+        "id": 15,
         "timestamp": 1778936523123,
         "type": "ARCHIVE",
         "reason": "Project finalized and permanently archived.",
@@ -177,7 +212,7 @@
     // UNARCHIVE ---------------------------------------- >>
 
     {
-        "id": 13,
+        "id": 16,
         "timestamp": 1778936523123,
         "type": "UNARCHIVE",
         "reason": "Emergency restoration of archived project.",
