@@ -21,7 +21,7 @@
     "meta": {
         "schema": 1,
         "engine": "0.1.0",
-        "mode": "ledger",
+        "mode": "LEDGER",
         "project": {
             "name": "Project X",
             "description": "A scientific project to monitor lab assistants."
