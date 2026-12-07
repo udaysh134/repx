@@ -2,6 +2,7 @@
 
 #include <vector>
 #include <string>
+#include <optional>
 
 #include "aliases.hpp"
 #include "ledger_entries.hpp"
@@ -16,7 +17,7 @@ struct LedgerRuntime {
 
     struct Session {
         bool locked;
-        userID_t uid;
+        std::optional<userID_t> uid;
     };
 
     struct Meta {
@@ -67,7 +68,7 @@ struct LedgerRuntime {
         std::vector<entryID_t> reference;
         userID_t author;
         timeMS_t createdAt;
-        timeMS_t lastUsedAt;
+        std::optional<timeMS_t> lastUsedAt;
     };
 
     struct SubjectsOBJ {

@@ -9,7 +9,7 @@
 
 class Project {
     public:
-        ModeID detectMode(const path_t& path);
+        Mode detectMode(const path_t& path);
 
         StandardBase create(const Context::Standard::Project_Create& ctx);
         LedgerBase create(const Context::Ledger::Project_Create& ctx);

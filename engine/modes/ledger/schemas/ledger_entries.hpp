@@ -2,8 +2,10 @@
 
 #include <string>
 #include <variant>
+#include <optional>
 
 #include "aliases.hpp"
+#include "ledger_constants.hpp"
 
 
 #define FRIEND_CLASSES_LEDGER_ENTRY \
@@ -13,6 +15,7 @@
 
 class RepX;
 struct LedgerRuntime;
+enum class Mode;
 
 class LedgerEntry final {
     LedgerEntry() = delete;
@@ -27,10 +30,10 @@ class LedgerEntry final {
                 struct Internal {
                     entryID_t _01_id;
                     timeMS_t _02_timestamp;
-                    std::string _03_type;
+                    LedgerConstant::Entry _03_type;
                     schema_t _04_schema;
                     std::string _05_engine;
-                    std::string _06_mode;
+                    Mode _06_mode;
                     struct Project {
                         std::string _01_name;
                         std::string _02_description;
@@ -53,7 +56,7 @@ class LedgerEntry final {
                 struct Internal {
                     entryID_t _01_id;
                     timeMS_t _02_timestamp;
-                    std::string _03_type;
+                    LedgerConstant::Entry _03_type;
                     userID_t _04_author;
                     hash_t _05_prevHash;
                     hash_t _06_hash;
@@ -66,7 +69,7 @@ class LedgerEntry final {
         struct SubjectCreate {
             public:
                 std::string _01_name;
-                std::string _02_reason;
+                std::optional<std::string> _02_reason;
 
             private:
                 FRIEND_CLASSES_LEDGER_ENTRY
@@ -74,10 +77,10 @@ class LedgerEntry final {
                 struct Internal {
                     entryID_t _01_id;
                     timeMS_t _02_timestamp;
-                    std::string _03_type;
+                    LedgerConstant::Entry _03_type;
                     userID_t _04_uid;
                     std::string _05_name;
-                    std::string _06_reason;
+                    std::optional<std::string> _06_reason;
                     userID_t _07_author;
                     hash_t _08_prevHash;
                     hash_t _09_hash;
@@ -88,7 +91,7 @@ class LedgerEntry final {
         struct SubjectDeactivate {
             public:
                 userID_t _01_target;
-                std::string _02_reason;
+                std::optional<std::string> _02_reason;
 
             private:
                 FRIEND_CLASSES_LEDGER_ENTRY
@@ -96,9 +99,9 @@ class LedgerEntry final {
                 struct Internal {
                     entryID_t _01_id;
                     timeMS_t _02_timestamp;
-                    std::string _03_type;
+                    LedgerConstant::Entry _03_type;
                     userID_t _04_target;
-                    std::string _05_reason;
+                    std::optional<std::string> _05_reason;
                     userID_t _06_author;
                     hash_t _07_prevHash;
                     hash_t _08_hash;
@@ -109,7 +112,7 @@ class LedgerEntry final {
         struct SubjectReactivate {
             public:
                 userID_t _01_target;
-                std::string _02_reason;
+                std::optional<std::string> _02_reason;
 
             private:
                 FRIEND_CLASSES_LEDGER_ENTRY
@@ -117,9 +120,9 @@ class LedgerEntry final {
                 struct Internal {
                     entryID_t _01_id;
                     timeMS_t _02_timestamp;
-                    std::string _03_type;
+                    LedgerConstant::Entry _03_type;
                     userID_t _04_target;
-                    std::string _05_reason;
+                    std::optional<std::string> _05_reason;
                     userID_t _06_author;
                     hash_t _07_prevHash;
                     hash_t _08_hash;
@@ -129,7 +132,7 @@ class LedgerEntry final {
 
         struct RulesetCreate {
             public:
-                std::string _01_polarity;
+                LedgerConstant::Polarity _01_polarity;
                 std::string _02_title;
                 std::string _03_description;
 
@@ -139,9 +142,9 @@ class LedgerEntry final {
                 struct Internal {
                     entryID_t _01_id;
                     timeMS_t _02_timestamp;
-                    std::string _03_type;
+                    LedgerConstant::Entry _03_type;
                     ruleID_t _04_rid;
-                    std::string _05_polarity;
+                    LedgerConstant::Polarity _05_polarity;
                     std::string _06_title;
                     std::string _07_description;
                     userID_t _08_author;
@@ -154,7 +157,7 @@ class LedgerEntry final {
         struct RulesetDeactivate {
             public:
                 ruleID_t _01_target;
-                std::string _02_reason;
+                std::optional<std::string> _02_reason;
 
             private:
                 FRIEND_CLASSES_LEDGER_ENTRY
@@ -162,9 +165,9 @@ class LedgerEntry final {
                 struct Internal {
                     entryID_t _01_id;
                     timeMS_t _02_timestamp;
-                    std::string _03_type;
+                    LedgerConstant::Entry _03_type;
                     ruleID_t _04_target;
-                    std::string _05_reason;
+                    std::optional<std::string> _05_reason;
                     userID_t _06_author;
                     hash_t _07_prevHash;
                     hash_t _08_hash;
@@ -175,7 +178,7 @@ class LedgerEntry final {
         struct RulesetReactivate {
             public:
                 ruleID_t _01_target;
-                std::string _02_reason;
+                std::optional<std::string> _02_reason;
 
             private:
                 FRIEND_CLASSES_LEDGER_ENTRY
@@ -183,9 +186,9 @@ class LedgerEntry final {
                 struct Internal {
                     entryID_t _01_id;
                     timeMS_t _02_timestamp;
-                    std::string _03_type;
+                    LedgerConstant::Entry _03_type;
                     ruleID_t _04_target;
-                    std::string _05_reason;
+                    std::optional<std::string> _05_reason;
                     userID_t _06_author;
                     hash_t _07_prevHash;
                     hash_t _08_hash;
@@ -197,7 +200,7 @@ class LedgerEntry final {
             public:
                 userID_t _01_target;
                 ruleID_t _02_rid;
-                std::string _03_reason;
+                std::optional<std::string> _03_reason;
 
             private:
                 FRIEND_CLASSES_LEDGER_ENTRY
@@ -205,10 +208,10 @@ class LedgerEntry final {
                 struct Internal {
                     entryID_t _01_id;
                     timeMS_t _02_timestamp;
-                    std::string _03_type;
+                    LedgerConstant::Entry _03_type;
                     userID_t _04_target;
                     ruleID_t _05_rid;
-                    std::string _06_reason;
+                    std::optional<std::string> _06_reason;
                     userID_t _07_author;
                     hash_t _08_prevHash;
                     hash_t _09_hash;
@@ -220,7 +223,7 @@ class LedgerEntry final {
             public:
                 std::string _01_name;
                 keyPair_t _02_pubKey;
-                std::string _03_reason;
+                std::optional<std::string> _03_reason;
 
             private:
                 FRIEND_CLASSES_LEDGER_ENTRY
@@ -228,13 +231,13 @@ class LedgerEntry final {
                 struct Internal {
                     entryID_t _01_id;
                     timeMS_t _02_timestamp;
-                    std::string _03_type;
+                    LedgerConstant::Entry _03_type;
                     struct Admin {
                         userID_t _01_uid;
                         std::string _02_name;
                         keyPair_t _03_pubKey;
                     } _04_admin;
-                    std::string _05_reason;
+                    std::optional<std::string> _05_reason;
                     userID_t _06_author;
                     hash_t _07_prevHash;
                     hash_t _08_hash;
@@ -245,7 +248,7 @@ class LedgerEntry final {
         struct AdminRevoke {
             public:
                 userID_t _01_target;
-                std::string _02_reason;
+                std::optional<std::string> _02_reason;
 
             private:
                 FRIEND_CLASSES_LEDGER_ENTRY
@@ -253,9 +256,9 @@ class LedgerEntry final {
                 struct Internal {
                     entryID_t _01_id;
                     timeMS_t _02_timestamp;
-                    std::string _03_type;
+                    LedgerConstant::Entry _03_type;
                     userID_t _04_target;
-                    std::string _05_reason;
+                    std::optional<std::string> _05_reason;
                     userID_t _06_author;
                     hash_t _07_prevHash;
                     hash_t _08_hash;
@@ -266,7 +269,7 @@ class LedgerEntry final {
         struct AdminRestore {
             public:
                 userID_t _01_target;
-                std::string _02_reason;
+                std::optional<std::string> _02_reason;
 
             private:
                 FRIEND_CLASSES_LEDGER_ENTRY
@@ -274,9 +277,9 @@ class LedgerEntry final {
                 struct Internal {
                     entryID_t _01_id;
                     timeMS_t _02_timestamp;
-                    std::string _03_type;
+                    LedgerConstant::Entry _03_type;
                     userID_t _04_target;
-                    std::string _05_reason;
+                    std::optional<std::string> _05_reason;
                     userID_t _06_author;
                     hash_t _07_prevHash;
                     hash_t _08_hash;
@@ -288,7 +291,7 @@ class LedgerEntry final {
             public:
                 userID_t _01_target;
                 std::string _02_name;
-                std::string _03_reason;
+                std::optional<std::string> _03_reason;
 
             private:
                 FRIEND_CLASSES_LEDGER_ENTRY
@@ -296,10 +299,10 @@ class LedgerEntry final {
                 struct Internal {
                     entryID_t _01_id;
                     timeMS_t _02_timestamp;
-                    std::string _03_type;
+                    LedgerConstant::Entry _03_type;
                     userID_t _04_target;
                     std::string _05_name;
-                    std::string _06_reason;
+                    std::optional<std::string> _06_reason;
                     userID_t _07_author;
                     hash_t _08_prevHash;
                     hash_t _09_hash;
@@ -311,7 +314,7 @@ class LedgerEntry final {
             public:
                 userID_t _01_target;
                 keyPair_t _02_key;
-                std::string _03_reason;
+                std::optional<std::string> _03_reason;
 
             private:
                 FRIEND_CLASSES_LEDGER_ENTRY
@@ -319,10 +322,10 @@ class LedgerEntry final {
                 struct Internal {
                     entryID_t _01_id;
                     timeMS_t _02_timestamp;
-                    std::string _03_type;
+                    LedgerConstant::Entry _03_type;
                     userID_t _04_target;
                     keyPair_t _05_key;
-                    std::string _06_reason;
+                    std::optional<std::string> _06_reason;
                     userID_t _07_author;
                     hash_t _08_prevHash;
                     hash_t _09_hash;
@@ -332,9 +335,9 @@ class LedgerEntry final {
 
         struct ProjectUpdate {
             public:
-                std::string _01_name;
-                std::string _02_description;
-                std::string _03_reason;
+                std::optional<std::string> _01_name;
+                std::optional<std::string> _02_description;
+                std::optional<std::string> _03_reason;
 
             private:
                 FRIEND_CLASSES_LEDGER_ENTRY
@@ -342,12 +345,12 @@ class LedgerEntry final {
                 struct Internal {
                     entryID_t _01_id;
                     timeMS_t _02_timestamp;
-                    std::string _03_type;
+                    LedgerConstant::Entry _03_type;
                     struct Project {
-                        std::string _01_name;
-                        std::string _02_description;
+                        std::optional<std::string> _01_name;
+                        std::optional<std::string> _02_description;
                     } _04_project;
-                    std::string _05_reason;
+                    std::optional<std::string> _05_reason;
                     userID_t _06_author;
                     hash_t _07_prevHash;
                     hash_t _08_hash;
@@ -360,7 +363,7 @@ class LedgerEntry final {
                 struct Config {
                     // Empty intentionally, data fields unknown
                 } _01_config;
-                std::string _02_reason;
+                std::optional<std::string> _02_reason;
 
             private:
                 FRIEND_CLASSES_LEDGER_ENTRY
@@ -368,11 +371,11 @@ class LedgerEntry final {
                 struct Internal {
                     entryID_t _01_id;
                     timeMS_t _02_timestamp;
-                    std::string _03_type;
+                    LedgerConstant::Entry _03_type;
                     struct Config {
                         // Empty intentionally, data fields unknown
                     } _04_config;
-                    std::string _05_reason;
+                    std::optional<std::string> _05_reason;
                     userID_t _06_author;
                     hash_t _07_prevHash;
                     hash_t _08_hash;
@@ -382,7 +385,7 @@ class LedgerEntry final {
 
         struct Archive {
             public:
-                std::string _01_reason;
+                std::optional<std::string> _01_reason;
 
             private:
                 FRIEND_CLASSES_LEDGER_ENTRY
@@ -390,8 +393,8 @@ class LedgerEntry final {
                 struct Internal {
                     entryID_t _01_id;
                     timeMS_t _02_timestamp;
-                    std::string _03_type;
-                    std::string _04_reason;
+                    LedgerConstant::Entry _03_type;
+                    std::optional<std::string> _04_reason;
                     userID_t _05_author;
                     hash_t _06_prevHash;
                     hash_t _07_hash;
@@ -401,7 +404,7 @@ class LedgerEntry final {
 
         struct Unarchive {
             public:
-                std::string _01_reason;
+                std::optional<std::string> _01_reason;
 
             private:
                 FRIEND_CLASSES_LEDGER_ENTRY
@@ -409,8 +412,8 @@ class LedgerEntry final {
                 struct Internal {
                     entryID_t _01_id;
                     timeMS_t _02_timestamp;
-                    std::string _03_type;
-                    std::string _04_reason;
+                    LedgerConstant::Entry _03_type;
+                    std::optional<std::string> _04_reason;
                     userID_t _05_author;
                     hash_t _06_prevHash;
                     hash_t _07_hash;

@@ -2,8 +2,10 @@
 
 #include <string>
 #include <variant>
+#include <optional>
 
 #include "aliases.hpp"
+#include "standard_constants.hpp"
 
 
 #define FRIEND_CLASSES_STANDARD_ENTRY \
@@ -13,6 +15,7 @@
 
 class RepX;
 struct StandardRuntime;
+enum class Mode;
 
 class StandardEntry final {
     StandardEntry() = delete;
@@ -27,10 +30,10 @@ class StandardEntry final {
                 struct Internal {
                     entryID_t _01_id;
                     timeMS_t _02_timestamp;
-                    std::string _03_type;
+                    StandardConstant::Entry _03_type;
                     schema_t _04_schema;
                     std::string _05_engine;
-                    std::string _06_mode;
+                    Mode _06_mode;
                     struct Project {
                         std::string _01_name;
                         std::string _02_description;
@@ -51,7 +54,7 @@ class StandardEntry final {
         struct SubjectCreate {
             public:
                 std::string _01_name;
-                std::string _02_reason;
+                std::optional<std::string> _02_reason;
 
             private:
                 FRIEND_CLASSES_STANDARD_ENTRY
@@ -59,10 +62,10 @@ class StandardEntry final {
                 struct Internal {
                     entryID_t _01_id;
                     timeMS_t _02_timestamp;
-                    std::string _03_type;
+                    StandardConstant::Entry _03_type;
                     userID_t _04_uid;
                     std::string _05_name;
-                    std::string _06_reason;
+                    std::optional<std::string> _06_reason;
                     userID_t _07_author;
                 };
         };
@@ -70,7 +73,7 @@ class StandardEntry final {
         struct SubjectDeactivate {
             public:
                 userID_t _01_target;
-                std::string _02_reason;
+                std::optional<std::string> _02_reason;
 
             private:
                 FRIEND_CLASSES_STANDARD_ENTRY
@@ -78,9 +81,9 @@ class StandardEntry final {
                 struct Internal {
                     entryID_t _01_id;
                     timeMS_t _02_timestamp;
-                    std::string _03_type;
+                    StandardConstant::Entry _03_type;
                     userID_t _04_target;
-                    std::string _05_reason;
+                    std::optional<std::string> _05_reason;
                     userID_t _06_author;
                 };
         };
@@ -88,7 +91,7 @@ class StandardEntry final {
         struct SubjectReactivate {
             public:
                 userID_t _01_target;
-                std::string _02_reason;
+                std::optional<std::string> _02_reason;
 
             private:
                 FRIEND_CLASSES_STANDARD_ENTRY
@@ -96,16 +99,16 @@ class StandardEntry final {
                 struct Internal {
                     entryID_t _01_id;
                     timeMS_t _02_timestamp;
-                    std::string _03_type;
+                    StandardConstant::Entry _03_type;
                     userID_t _04_target;
-                    std::string _05_reason;
+                    std::optional<std::string> _05_reason;
                     userID_t _06_author;
                 };
         };
 
         struct RulesetCreate {
             public:
-                std::string _01_polarity;
+                StandardConstant::Polarity _01_polarity;
                 std::string _02_title;
                 std::string _03_description;
 
@@ -115,9 +118,9 @@ class StandardEntry final {
                 struct Internal {
                     entryID_t _01_id;
                     timeMS_t _02_timestamp;
-                    std::string _03_type;
+                    StandardConstant::Entry _03_type;
                     ruleID_t _04_rid;
-                    std::string _05_polarity;
+                    StandardConstant::Polarity _05_polarity;
                     std::string _06_title;
                     std::string _07_description;
                     userID_t _08_author;
@@ -127,7 +130,7 @@ class StandardEntry final {
         struct RulesetDeactivate {
             public:
                 ruleID_t _01_target;
-                std::string _02_reason;
+                std::optional<std::string> _02_reason;
 
             private:
                 FRIEND_CLASSES_STANDARD_ENTRY
@@ -135,9 +138,9 @@ class StandardEntry final {
                 struct Internal {
                     entryID_t _01_id;
                     timeMS_t _02_timestamp;
-                    std::string _03_type;
+                    StandardConstant::Entry _03_type;
                     ruleID_t _04_target;
-                    std::string _05_reason;
+                    std::optional<std::string> _05_reason;
                     userID_t _06_author;
                 };
         };
@@ -145,7 +148,7 @@ class StandardEntry final {
         struct RulesetReactivate {
             public:
                 ruleID_t _01_target;
-                std::string _02_reason;
+                std::optional<std::string> _02_reason;
 
             private:
                 FRIEND_CLASSES_STANDARD_ENTRY
@@ -153,9 +156,9 @@ class StandardEntry final {
                 struct Internal {
                     entryID_t _01_id;
                     timeMS_t _02_timestamp;
-                    std::string _03_type;
+                    StandardConstant::Entry _03_type;
                     ruleID_t _04_target;
-                    std::string _05_reason;
+                    std::optional<std::string> _05_reason;
                     userID_t _06_author;
                 };
         };
@@ -164,7 +167,7 @@ class StandardEntry final {
             public:
                 userID_t _01_target;
                 ruleID_t _02_rid;
-                std::string _03_reason;
+                std::optional<std::string> _03_reason;
 
             private:
                 FRIEND_CLASSES_STANDARD_ENTRY
@@ -172,10 +175,10 @@ class StandardEntry final {
                 struct Internal {
                     entryID_t _01_id;
                     timeMS_t _02_timestamp;
-                    std::string _03_type;
+                    StandardConstant::Entry _03_type;
                     userID_t _04_target;
                     ruleID_t _05_rid;
-                    std::string _06_reason;
+                    std::optional<std::string> _06_reason;
                     userID_t _07_author;
                 };
         };
@@ -185,7 +188,7 @@ class StandardEntry final {
                 std::string _01_name;
                 salt_t _02_salt;
                 hash_t _03_hash;
-                std::string _04_reason;
+                std::optional<std::string> _04_reason;
 
             private:
                 FRIEND_CLASSES_STANDARD_ENTRY
@@ -193,7 +196,7 @@ class StandardEntry final {
                 struct Internal {
                     entryID_t _01_id;
                     timeMS_t _02_timestamp;
-                    std::string _03_type;
+                    StandardConstant::Entry _03_type;
                     struct Admin {
                         userID_t _01_uid;
                         std::string _02_name;
@@ -202,7 +205,7 @@ class StandardEntry final {
                             hash_t _02_hash;
                         } _03_auth;
                     } _04_admin;
-                    std::string _05_reason;
+                    std::optional<std::string> _05_reason;
                     userID_t _06_author;
                 };
         };
@@ -210,7 +213,7 @@ class StandardEntry final {
         struct AdminRevoke {
             public:
                 userID_t _01_target;
-                std::string _02_reason;
+                std::optional<std::string> _02_reason;
 
             private:
                 FRIEND_CLASSES_STANDARD_ENTRY
@@ -218,9 +221,9 @@ class StandardEntry final {
                 struct Internal {
                     entryID_t _01_id;
                     timeMS_t _02_timestamp;
-                    std::string _03_type;
+                    StandardConstant::Entry _03_type;
                     userID_t _04_target;
-                    std::string _05_reason;
+                    std::optional<std::string> _05_reason;
                     userID_t _06_author;
                 };
         };
@@ -228,7 +231,7 @@ class StandardEntry final {
         struct AdminRestore {
             public:
                 userID_t _01_target;
-                std::string _02_reason;
+                std::optional<std::string> _02_reason;
 
             private:
                 FRIEND_CLASSES_STANDARD_ENTRY
@@ -236,9 +239,9 @@ class StandardEntry final {
                 struct Internal {
                     entryID_t _01_id;
                     timeMS_t _02_timestamp;
-                    std::string _03_type;
+                    StandardConstant::Entry _03_type;
                     userID_t _04_target;
-                    std::string _05_reason;
+                    std::optional<std::string> _05_reason;
                     userID_t _06_author;
                 };
         };
@@ -247,7 +250,7 @@ class StandardEntry final {
             public:
                 userID_t _01_target;
                 std::string _02_name;
-                std::string _03_reason;
+                std::optional<std::string> _03_reason;
 
             private:
                 FRIEND_CLASSES_STANDARD_ENTRY
@@ -255,10 +258,10 @@ class StandardEntry final {
                 struct Internal {
                     entryID_t _01_id;
                     timeMS_t _02_timestamp;
-                    std::string _03_type;
+                    StandardConstant::Entry _03_type;
                     userID_t _04_target;
                     std::string _05_name;
-                    std::string _06_reason;
+                    std::optional<std::string> _06_reason;
                     userID_t _07_author;
                 };
         };
@@ -268,7 +271,7 @@ class StandardEntry final {
                 userID_t _01_target;
                 salt_t _02_salt;
                 hash_t _03_hash;
-                std::string _04_reason;
+                std::optional<std::string> _04_reason;
 
             private:
                 FRIEND_CLASSES_STANDARD_ENTRY
@@ -276,22 +279,22 @@ class StandardEntry final {
                 struct Internal {
                     entryID_t _01_id;
                     timeMS_t _02_timestamp;
-                    std::string _03_type;
+                    StandardConstant::Entry _03_type;
                     userID_t _04_target;
                     struct Auth {
                         salt_t _01_salt;
                         hash_t _02_hash;
                     } _05_auth;
-                    std::string _06_reason;
+                    std::optional<std::string> _06_reason;
                     userID_t _07_author;
                 };
         };
 
         struct ProjectUpdate {
             public:
-                std::string _01_name;
-                std::string _02_description;
-                std::string _03_reason;
+                std::optional<std::string> _01_name;
+                std::optional<std::string> _02_description;
+                std::optional<std::string> _03_reason;
 
             private:
                 FRIEND_CLASSES_STANDARD_ENTRY
@@ -299,12 +302,12 @@ class StandardEntry final {
                 struct Internal {
                     entryID_t _01_id;
                     timeMS_t _02_timestamp;
-                    std::string _03_type;
+                    StandardConstant::Entry _03_type;
                     struct Project {
-                        std::string _01_name;
-                        std::string _02_description;
+                        std::optional<std::string> _01_name;
+                        std::optional<std::string> _02_description;
                     } _04_project;
-                    std::string _05_reason;
+                    std::optional<std::string> _05_reason;
                     userID_t _06_author;
                 };
         };
@@ -314,7 +317,7 @@ class StandardEntry final {
                 struct Config {
                     // Empty intentionally, data fields unknown
                 } _01_config;
-                std::string _02_reason;
+                std::optional<std::string> _02_reason;
 
             private:
                 FRIEND_CLASSES_STANDARD_ENTRY
@@ -322,18 +325,18 @@ class StandardEntry final {
                 struct Internal {
                     entryID_t _01_id;
                     timeMS_t _02_timestamp;
-                    std::string _03_type;
+                    StandardConstant::Entry _03_type;
                     struct Config {
                         // Empty intentionally, data fields unknown
                     } _04_config;
-                    std::string _05_reason;
+                    std::optional<std::string> _05_reason;
                     userID_t _06_author;
                 };
         };
 
         struct Archive {
             public:
-                std::string _01_reason;
+                std::optional<std::string> _01_reason;
 
             private:
                 FRIEND_CLASSES_STANDARD_ENTRY
@@ -341,15 +344,15 @@ class StandardEntry final {
                 struct Internal {
                     entryID_t _01_id;
                     timeMS_t _02_timestamp;
-                    std::string _03_type;
-                    std::string _04_reason;
+                    StandardConstant::Entry _03_type;
+                    std::optional<std::string> _04_reason;
                     userID_t _05_author;
                 };
         };
 
         struct Unarchive {
             public:
-                std::string _01_reason;
+                std::optional<std::string> _01_reason;
 
             private:
                 FRIEND_CLASSES_STANDARD_ENTRY
@@ -357,8 +360,8 @@ class StandardEntry final {
                 struct Internal {
                     entryID_t _01_id;
                     timeMS_t _02_timestamp;
-                    std::string _03_type;
-                    std::string _04_reason;
+                    StandardConstant::Entry _03_type;
+                    std::optional<std::string> _04_reason;
                     userID_t _05_author;
                 };
         };

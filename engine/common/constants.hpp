@@ -1,6 +1,7 @@
 #pragma once
 
-#include <string_view>
+#include "standard_constants.hpp"
+#include "ledger_constants.hpp"
 
 #include "standard_contexts.hpp"
 #include "ledger_contexts.hpp"
@@ -9,18 +10,10 @@
 #include "ledger_entries.hpp"
 
 
-enum class ModeID {
+enum class Mode {
     STANDARD,
     LEDGER
 };
-
-using Mode = ::ModeID;
-
-
-namespace ModeName {
-    inline constexpr std::string_view Standard = "standard";
-    inline constexpr std::string_view Ledger = "ledger";
-}
 
 
 namespace Context {

@@ -43,6 +43,10 @@ Provide a dynamic, mode-modular permission validation system so operations (such
 4. **Tamper-Resistance Note:**
    - Policy tables should remain **compile-time (`constexpr`) per mode/schema version** rather than an external editable config file, preventing local tampering in Ledger mode. Any future per-project permission overrides should be recorded via signed `CONFIG_UPDATE` entries.
 
+5. **Central Entry Field Requirement Table (`isReasonRequired`):**
+   - Entry structs keep `reason` as `std::optional<std::string>` (serializing to `null` when omitted) so schema types remain stable.
+   - A single `constexpr` policy table per mode (`isReasonRequired(EntryType) -> bool`) centrally controls which entry types require a non-empty `reason` vs. allowing `null`, so toggling requirements later is a one-line change.
+
 ---
 
 ## 2. Rulesets & Category Profiling
@@ -66,6 +70,7 @@ Provide a dynamic, mode-modular permission validation system so operations (such
 
 ## 3. Other Planned Engine / API Milestones
 
+- **Enum ↔ String Conversion Helpers:** Add `toString()` / `fromString()` helpers for `Mode` (`"STANDARD"`, `"LEDGER"`), `Role`, `Rating` (`A`–`E`), `Polarity`, and `Entry` during `.cpp` serialization and `replay()` implementation—populating `*Runtime`'s `std::string`/`char` fields from `*Entry` enums.
 - **Role & Lifecycle Implementation:** Implement `SB_User` / `LB_User` (`Owner`, `Admin`, `Subject`, `rename`) and `StandardBase` / `LedgerBase` (`archive`, `unarchive` enforcing the two-archive lifetime rule).
 - **Cryptographic Layer:** Finalize C++ libraries for SHA-256 + Ed25519 (Ledger mode) and password hashing (Standard mode).
 - **Persistence, Replay & Chain-Locking:** Implement `.repx` JSON serialization, `Project::open` history replay into `Runtime`, `Entries` staging (`append`, `pop`, `save`, `discard`), and automatic `TAIL` appending on Ledger save.

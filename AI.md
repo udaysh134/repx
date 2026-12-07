@@ -119,7 +119,7 @@ flowchart TD
    - `engine/common/resolver.hpp` defines `Resolver<T>` with `protected: using ModeClass = T;` and friends `Project` and `Credential`.
    - Every context struct in `StandardContext` and `LedgerContext` inherits from `Resolver<Standard>` or `Resolver<Ledger>`.
    - `Project` and `Credential` expose overloaded public methods for Standard and Ledger contexts and route them internally via private `DISPATCH_*` template methods.
-   - `Project::detectMode(const path_t&)` inspects a `.repx` file to return `ModeID::STANDARD` or `ModeID::LEDGER`.
+   - `Project::detectMode(const path_t&)` inspects a `.repx` file to return `Mode::STANDARD` or `Mode::LEDGER` (using the unified `enum class Mode` in `engine/common/constants.hpp`).
 3. **Mode Managers (`Standard` & `Ledger`):**
    - `Standard` (`engine/modes/standard/standard.hpp`) and `Ledger` (`engine/modes/ledger/ledger.hpp`) are internal mode managers friended by `RepX`, `Project`, and `Credential`.
    - Each contains private nested `Project` (`StandardProject` / `LedgerProject`) and `Credential` (`StandardCredential` / `LedgerCredential`) structs.
@@ -132,7 +132,7 @@ flowchart TD
 5. **Session, Auth & State (`Session`, `SB_Auth`/`LB_Auth`, `*Runtime`, `*Entry`):**
    - `Session` (`engine/api/project_manager/components/session.hpp`) holds `path`, `history` (`Json`), and `runtime` (`std::variant<StandardRuntime, LedgerRuntime>`).
    - `SB_Auth` (`engine/modes/standard/project/sb_auth.hpp`) and `LB_Auth` (`engine/modes/ledger/project/lb_auth.hpp`) expose `authenticate()`, `unauthenticate()`, `isAuthenticated()`, and `getAuthUser()` as member objects on `StandardBase` and `LedgerBase`; `LB_Auth` also holds the ephemeral session `private_key` in memory for signing Ledger entries.
-   - `StandardEntry` and `LedgerEntry` are non-instantiable (`= delete`) namespaces-as-classes containing entry structs. Each entry struct separates public user-input fields from `private: struct Internal` (fields populated by the engine: `id`, `timestamp`, `type`, `author`, and in Ledger mode `prevHash`, `hash`, `sig`), currently friended by `RepX`.
+   - `StandardEntry` and `LedgerEntry` are non-instantiable (`= delete`) namespaces-as-classes containing entry structs. Each entry struct separates public user-input fields from `private: struct Internal` (fields populated by the engine: `id`, `timestamp`, `type`, `author`, and in Ledger mode `prevHash`, `hash`, `sig`), currently friended by `RepX`. `Mode` and mode-scoped `enum class` constants (`Role`, `Rating` A–E, `Polarity`, `Entry`) enforce valid values at compile time inside `*Entry` and `*Constants`, while `StandardRuntime` and `LedgerRuntime` store ready-to-display `std::string` / `char` values (plus `std::optional` for nullable fields such as `Session::uid` and `RulesetsOBJ::lastUsedAt`).
 6. **Role, Reputation & Lifecycle Operations (`SB_User`/`LB_User`, `StandardBase`/`LedgerBase`):**
    - `SB_User` (`engine/modes/standard/project/sb_user.hpp`) and `LB_User` (`engine/modes/ledger/project/lb_user.hpp`) expose `owner`, `admin`, `subject` sub-objects (each holding `Base& base`) and universal `rename()` (currently commented-out method placeholders, pending mode-scoped permission enforcement).
    - `StandardBase` and `LedgerBase` declare `archive()` and `unarchive()` placeholders directly on the mode base (rather than `Base` or `*Update`) so project archival stays mode-scoped and directly callable on an opened project.
