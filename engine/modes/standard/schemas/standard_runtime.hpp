@@ -19,7 +19,7 @@ struct StandardRuntime {
     };
 
     struct Meta {
-        schema_t schema;
+        std::string schema;
         std::string engine;
         Mode mode;
         struct Project {

@@ -1,5 +1,7 @@
 #pragma once
 
+#include <string_view>
+
 #include "standard_constants.hpp"
 #include "ledger_constants.hpp"
 
@@ -15,6 +17,12 @@ enum class Mode {
     LEDGER
 };
 
+namespace Version {
+    inline constexpr std::string_view ENGINE = "0.1.0";
+    
+    inline constexpr std::string_view STANDARD_SCHEMA = StandardConstant::SCHEMA;
+    inline constexpr std::string_view LEDGER_SCHEMA = LedgerConstant::SCHEMA;
+}
 
 namespace Constant {
     namespace Standard = ::StandardConstant;

@@ -31,7 +31,7 @@ class LedgerEntry final {
                     entryID_t _01_id;
                     timeMS_t _02_timestamp;
                     LedgerConstant::Entry _03_type;
-                    schema_t _04_schema;
+                    std::string _04_schema;
                     std::string _05_engine;
                     Mode _06_mode;
                     struct Project {

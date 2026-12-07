@@ -1,7 +1,11 @@
 #pragma once
 
+#include <string_view>
+
 
 namespace LedgerConstant {
+    inline constexpr std::string_view SCHEMA = "1";
+
     enum class Role { OWNER, ADMIN };
     enum class Rating { A, B, C, D, E };
     enum class Polarity { POSITIVE, NEGATIVE };
