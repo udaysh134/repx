@@ -23,7 +23,7 @@ struct LedgerRuntime {
     struct Meta {
         schema_t schema;
         std::string engine;
-        std::string mode;
+        Mode mode;
         struct Project {
             std::string name;
             std::string description;
@@ -44,7 +44,7 @@ struct LedgerRuntime {
         userID_t uid;
         std::string name;
         keyPair_t pubKey;
-        std::string role;
+        LedgerConstant::Role role;
         bool active;
         struct Actions {
             std::vector<entryID_t> sysActs;
@@ -61,7 +61,7 @@ struct LedgerRuntime {
 
     struct RulesetsOBJ {
         ruleID_t rid;
-        std::string polarity;
+        LedgerConstant::Polarity polarity;
         std::string title;
         std::string description;
         bool active;
@@ -74,7 +74,7 @@ struct LedgerRuntime {
     struct SubjectsOBJ {
         userID_t uid;
         std::string name;
-        char rating;
+        LedgerConstant::Rating rating;
         struct Score {
             score_t current;
             score_t lowest;

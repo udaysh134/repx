@@ -21,7 +21,7 @@ struct StandardRuntime {
     struct Meta {
         schema_t schema;
         std::string engine;
-        std::string mode;
+        Mode mode;
         struct Project {
             std::string name;
             std::string description;
@@ -48,7 +48,7 @@ struct StandardRuntime {
             std::string salt;
             std::string hash;
         } auth;
-        std::string role;
+        StandardConstant::Role role;
         bool active;
         struct Actions {
             std::vector<entryID_t> sysActs;
@@ -65,7 +65,7 @@ struct StandardRuntime {
 
     struct RulesetsOBJ {
         ruleID_t rid;
-        std::string polarity;
+        StandardConstant::Polarity polarity;
         std::string title;
         std::string description;
         bool active;
@@ -78,7 +78,7 @@ struct StandardRuntime {
     struct SubjectsOBJ {
         userID_t uid;
         std::string name;
-        char rating;
+        StandardConstant::Rating rating;
         struct Score {
             score_t current;
             score_t lowest;

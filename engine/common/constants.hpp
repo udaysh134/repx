@@ -16,11 +16,15 @@ enum class Mode {
 };
 
 
+namespace Constant {
+    namespace Standard = ::StandardConstant;
+    namespace Ledger = ::LedgerConstant;
+}
+
 namespace Context {
     namespace Standard = ::StandardContext;
     namespace Ledger = ::LedgerContext;
 }
-
 
 namespace Entry {
     using Standard = ::StandardEntry;
