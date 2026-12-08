@@ -74,19 +74,19 @@ struct LedgerRuntime {
     struct SubjectsOBJ {
         userID_t uid;
         std::string name;
-        LedgerConstant::Rating rating;
         struct Score {
             score_t current;
             score_t lowest;
             score_t highest;
         } score;
+        LedgerConstant::Rank rank;
         bool active;
         struct History {
-            std::vector<entryID_t> sys;
-            struct Data {
+            std::vector<entryID_t> sysHist;
+            struct DatHist {
                 std::vector<entryID_t> positive;
                 std::vector<entryID_t> negative;
-            } data;
+            } datHist;
         } history;
         userID_t author;
         timeMS_t createdAt;

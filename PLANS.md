@@ -70,7 +70,7 @@ Provide a dynamic, mode-modular permission validation system so operations (such
 
 ## 3. Other Planned Engine / API Milestones
 
-- **Enum ↔ String Conversion Helpers:** Add `toString()` / `fromString()` helpers for `Mode` (`"STANDARD"`, `"LEDGER"`), `Role`, `Rating` (`A`–`E`), `Polarity`, and `Entry` during `.cpp` JSON serialization, `replay()`, and UI display formatting.
+- **Enum ↔ String Conversion Helpers:** Add `toString()` / `fromString()` helpers for `Mode` (`"STANDARD"`, `"LEDGER"`), `Role`, `Rank` (`A`–`E`), `Polarity`, and `Entry` during `.cpp` JSON serialization, `replay()`, and UI display formatting.
 - **Role & Lifecycle Implementation:** Implement `SB_User` / `LB_User` (`Owner`, `Admin`, `Subject`, `rename`) and `StandardBase` / `LedgerBase` (`archive`, `unarchive` enforcing the two-archive lifetime rule).
 - **Cryptographic Layer:** Finalize C++ libraries for SHA-256 + Ed25519 (Ledger mode) and password hashing (Standard mode).
 - **Persistence, Replay & Chain-Locking:** Implement `.repx` JSON serialization, `Project::open` history replay into `Runtime`, `Entries` staging (`append`, `pop`, `save`, `discard`), and automatic `TAIL` appending on Ledger save.
