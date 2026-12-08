@@ -9,7 +9,7 @@
         "id": 0,
         "timestamp": 1778936523123,
         "type": "GENESIS",
-        "schema": 1,
+        "schema": "1",
         "engine": "0.1.0",
         "mode": "LEDGER",
         "project": {

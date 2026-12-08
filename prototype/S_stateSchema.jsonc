@@ -17,7 +17,7 @@
     // METADATA ABOUT THIS PROJECT ---------------------------------------- >>
 
     "meta": {
-        "schema": 1,
+        "schema": "1",
         "engine": "0.1.0",
         "mode": "STANDARD",
         "project": {
@@ -117,16 +117,16 @@
         {
             "uid": 3,
             "name": "user_003",
-            "rating": "A",
             "score": {
                 "current": 16,
                 "lowest": 0,
                 "highest": 21
             },
+            "rank": "A",
             "active": true,
             "history": {
-                "sys": [8, 13],
-                "data": {
+                "sysHist": [8, 13],
+                "datHist": {
                     "positive": [3, 5, 12, 16],
                     "negative": [14, 15]
                 }
@@ -138,16 +138,16 @@
         {
             "uid": 4,
             "name": "user_004",
-            "rating": "B",
             "score": {
                 "current": 8,
                 "lowest": -2,
                 "highest": 12
             },
+            "rank": "B",
             "active": true,
             "history": {
-                "sys": [],
-                "data": {
+                "sysHist": [],
+                "datHist": {
                     "positive": [1, 4, 10],
                     "negative": [2]
                 }
@@ -159,16 +159,16 @@
         {
             "uid": 5,
             "name": "user_005",
-            "rating": "C",
             "score": {
                 "current": 3,
                 "lowest": -5,
                 "highest": 4
             },
+            "rank": "C",
             "active": false,
             "history": {
-                "sys": [9],
-                "data": {
+                "sysHist": [9],
+                "datHist": {
                     "positive": [7, 11],
                     "negative": [6]
                 }
