@@ -3,14 +3,18 @@
 // ----------------------------------------------------------------------------------------------------
 
 {
-    "GENESIS": "id | timestamp | type | schema | engine | mode | project.name | project.description | owner.uid | owner.name | owner.pubKey | prevHash",
+    "GENESIS": "id | timestamp | type | schema | engine | mode | project.name | project.description | owner.uid | owner.name | owner.pubKey | settings.cooldown | prevHash",
     "SUBJECT_CREATE": "id | timestamp | type | uid | name | reason | author | prevHash",
     "SUBJECT_DEACTIVATE": "id | timestamp | type | target | reason | author | prevHash",
     "SUBJECT_REACTIVATE": "id | timestamp | type | target | reason | author | prevHash",
     "RULESET_CREATE": "id | timestamp | type | rid | polarity | title | description | author | prevHash",
     "RULESET_DEACTIVATE": "id | timestamp | type | target | reason | author | prevHash",
     "RULESET_REACTIVATE": "id | timestamp | type | target | reason | author | prevHash",
-    "REP": "id | timestamp | type | target | rid | reason | author | prevHash",
+    "DIMENSION_CREATE": "id | timestamp | type | did | polarity | title | description | author | prevHash",
+    "DIMENSION_DEACTIVATE": "id | timestamp | type | target | reason | author | prevHash",
+    "DIMENSION_REACTIVATE": "id | timestamp | type | target | reason | author | prevHash",
+    "RATE": "id | timestamp | type | target | did | magnitude | reason | author | expiryAt | prevHash",
+    "REP": "id | timestamp | type | target | rid | delta | reason | author | prevHash",
     "ADMIN_ASSIGN": "id | timestamp | type | admin.uid | admin.name | admin.pubKey | reason | author | prevHash",
     "ADMIN_REVOKE": "id | timestamp | type | target | reason | author | prevHash",
     "ADMIN_RESTORE": "id | timestamp | type | target | reason | author | prevHash",
