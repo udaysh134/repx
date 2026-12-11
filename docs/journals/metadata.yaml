@@ -553,3 +553,27 @@ files:
     description: "Defines the RULESET_REACTIVATE entry schema and the runtime Ruleset object structure, including active state, entry ID references (reference), authorship, and createdAt/lastUsedAt timestamps."
     status: "Implemented"
     date: "06-12-2026"
+  dimensions-inclusion-1.png:
+    status: "Finalized"
+    date: "12-12-2026"
+    featured: "Introduces Dimensions (formerly Category Profiling) and establishes its core prerequisites: optional project presence (0 allowed), permanent history across deactivation/reactivation, independent did IDs, 5-star ratings, POSITIVE/NEGATIVE polarity semantics, and average-based profile scoring."
+  dimensions-inclusion-2.png:
+    status: "Finalized"
+    date: "12-12-2026"
+    featured: "Defines per-subject dimensional history and averages, excludes Dimensions from the final leaderboard (allowing only minimal weight on A-E rankings), and introduces immutable project-creation cooldowns (minimum 24 hours) scoped per admin/owner and per subject-dimension pair."
+  dimensions-inclusion-3.png:
+    status: "Finalized"
+    date: "12-12-2026"
+    featured: "Details cooldown unlock conditions and analyzes the offline, decentralized clock-manipulation limitation, explaining why RepX cannot guarantee tamper-proof cooldowns and why dimensional ratings are excluded from the main leaderboard."
+  dimensions-inclusion-4.png:
+    description: "Explains how the replay engine detects timestamp-decrement tampering per author using Unix Epoch timing and why the 24-hour minimum cooldown prevents manipulators from indefinitely bypassing cooldowns by advancing device clocks."
+    status: "Finalized"
+    date: "12-12-2026"
+  dimensions-inclusion-5.png:
+    description: "Concludes the system-clock discussion and defines the entry schemas for DIMENSION_CREATE (did, polarity, title, description), DIMENSION_DEACTIVATE, and DIMENSION_REACTIVATE, while introducing the RATE entry type."
+    status: "Implemented"
+    date: "12-12-2026"
+  dimensions-inclusion-6.png:
+    description: "Defines the RATE entry schema (target, did, magnitude from -5 to +5, reason, expiryAt), adds config.cooldown (86400000 ms) to GENESIS, and specifies the runtime Dimension object schema (did, polarity, title, description, active, author, createdAt, lastUsedAt)."
+    status: "Implemented"
+    date: "12-12-2026"
