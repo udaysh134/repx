@@ -6,6 +6,8 @@
 #include "lb_info.hpp"
 #include "lb_update.hpp"
 #include "lb_user.hpp"
+#include "lb_ruleset.hpp"
+#include "lb_dimension.hpp"
 
 
 #define FRIEND_CLASSES_LEDGER_BASE \
@@ -24,6 +26,8 @@ struct LedgerBase : Base {
 
         LB_Auth auth;
         LB_User user;
+        LB_Ruleset ruleset;
+        LB_Dimension dimension;
 
         // archive();
         // unarchive();
@@ -37,7 +41,9 @@ struct LedgerBase : Base {
             info(*this),
             update(*this),
             auth(*this),
-            user(*this) {}
+            user(*this),
+            ruleset(*this),
+            dimension(*this) {}
 
     public:
         LedgerBase(const LedgerBase& other) :
@@ -45,14 +51,18 @@ struct LedgerBase : Base {
             info(*this),
             update(*this),
             auth(*this, other.auth.private_key),
-            user(*this) {}
+            user(*this),
+            ruleset(*this),
+            dimension(*this) {}
 
         LedgerBase(LedgerBase&& other) :
             Base(static_cast<Base&&>(other)),
             info(*this),
             update(*this),
             auth(*this, std::move(other.auth.private_key)),
-            user(*this) {}
+            user(*this),
+            ruleset(*this),
+            dimension(*this) {}
 
         LedgerBase& operator=(const LedgerBase& other) {
             if (this != &other) {

@@ -54,6 +54,7 @@ struct LB_User {
                 // deactivate();
                 // reactivate();
                 // rep();
+                // rate();
 
             private:
                 explicit Subject(Base& owner) :

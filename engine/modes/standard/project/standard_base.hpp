@@ -6,6 +6,8 @@
 #include "sb_info.hpp"
 #include "sb_update.hpp"
 #include "sb_user.hpp"
+#include "sb_ruleset.hpp"
+#include "sb_dimension.hpp"
 
 
 #define FRIEND_CLASSES_STANDARD_BASE \
@@ -24,6 +26,8 @@ struct StandardBase : Base {
 
         SB_Auth auth;
         SB_User user;
+        SB_Ruleset ruleset;
+        SB_Dimension dimension;
 
         // archive();
         // unarchive();
@@ -37,7 +41,9 @@ struct StandardBase : Base {
             info(*this),
             update(*this),
             auth(*this),
-            user(*this) {}
+            user(*this),
+            ruleset(*this),
+            dimension(*this) {}
 
     public:
         StandardBase(const StandardBase& other) :
@@ -45,14 +51,18 @@ struct StandardBase : Base {
             info(*this),
             update(*this),
             auth(*this),
-            user(*this) {}
+            user(*this),
+            ruleset(*this),
+            dimension(*this) {}
 
         StandardBase(StandardBase&& other) :
             Base(static_cast<Base&&>(other)),
             info(*this),
             update(*this),
             auth(*this),
-            user(*this) {}
+            user(*this),
+            ruleset(*this),
+            dimension(*this) {}
 
         StandardBase& operator=(const StandardBase& other) {
             if (this != &other) Base::operator=(other);
