@@ -1,6 +1,7 @@
 #pragma once
 
 #include <string_view>
+#include <cstdint>
 
 
 namespace LedgerConstant {
@@ -9,6 +10,24 @@ namespace LedgerConstant {
     enum class Role { OWNER, ADMIN };
     enum class Rank { A, B, C, D, E };
     enum class Polarity { POSITIVE, NEGATIVE };
+
+    enum class Delta : std::int8_t {
+        NEGATIVE = -1,
+        POSITIVE =  1
+    };
+
+    enum class Magnitude : std::int8_t {
+        NEG_5 = -5,
+        NEG_4 = -4,
+        NEG_3 = -3,
+        NEG_2 = -2,
+        NEG_1 = -1,
+        POS_1 =  1,
+        POS_2 =  2,
+        POS_3 =  3,
+        POS_4 =  4,
+        POS_5 =  5
+    };
 
     enum class Entry {
         GENESIS,

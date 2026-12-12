@@ -280,7 +280,7 @@ class LedgerEntry final {
                     LedgerConstant::Entry _03_type;
                     userID_t _04_target;
                     ruleID_t _05_rid;
-                    delta_t _06_delta;
+                    LedgerConstant::Delta _06_delta;
                     std::optional<std::string> _07_reason;
                     userID_t _08_author;
                     hash_t _09_prevHash;
@@ -293,7 +293,7 @@ class LedgerEntry final {
             public:
                 userID_t _01_target;
                 dimID_t _02_did;
-                magnitude_t _03_magnitude;
+                LedgerConstant::Magnitude _03_magnitude;
                 std::optional<std::string> _04_reason;
 
             private:
@@ -305,7 +305,7 @@ class LedgerEntry final {
                     LedgerConstant::Entry _03_type;
                     userID_t _04_target;
                     dimID_t _05_did;
-                    magnitude_t _06_magnitude;
+                    LedgerConstant::Magnitude _06_magnitude;
                     std::optional<std::string> _07_reason;
                     userID_t _08_author;
                     timeMS_t _09_expiryAt;

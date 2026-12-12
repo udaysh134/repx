@@ -238,7 +238,7 @@ class StandardEntry final {
                     StandardConstant::Entry _03_type;
                     userID_t _04_target;
                     ruleID_t _05_rid;
-                    delta_t _06_delta;
+                    StandardConstant::Delta _06_delta;
                     std::optional<std::string> _07_reason;
                     userID_t _08_author;
                 };
@@ -248,7 +248,7 @@ class StandardEntry final {
             public:
                 userID_t _01_target;
                 dimID_t _02_did;
-                magnitude_t _03_magnitude;
+                StandardConstant::Magnitude _03_magnitude;
                 std::optional<std::string> _04_reason;
 
             private:
@@ -260,7 +260,7 @@ class StandardEntry final {
                     StandardConstant::Entry _03_type;
                     userID_t _04_target;
                     dimID_t _05_did;
-                    magnitude_t _06_magnitude;
+                    StandardConstant::Magnitude _06_magnitude;
                     std::optional<std::string> _07_reason;
                     userID_t _08_author;
                     timeMS_t _09_expiryAt;

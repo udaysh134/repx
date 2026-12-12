@@ -49,28 +49,28 @@ Provide a dynamic, mode-modular permission validation system so operations (such
 
 ---
 
-## 2. Rulesets & Category Profiling
+## 2. Rulesets & Dimensions — Implementation Rules
 
-### Rulesets (Required for `REP`)
-- **Purpose:** Prevent arbitrary or vague `REP` entries by anchoring every `+1` / `-1` reputation delta to a pre-defined `POSITIVE` or `NEGATIVE` rule (`ruleId`), while keeping `reason` for specific event context.
-- **Project Invariant:** At least one positive rule and one negative rule must exist before `REP` entries can be recorded (enforced at project creation or prior to first `REP`).
-- **Planned Engine/Schema Additions:**
-  - Rule lifecycle entries (e.g., `RULE_CREATE`, `RULE_DEACTIVATE`, `RULE_REACTIVATE` or `RULESET_UPDATE`) in `StandardEntry` / `LedgerEntry` and `canonicalStrings.jsonc`.
-  - `rules` collection in `StandardRuntime` / `LedgerRuntime` (`id`, `name`, `description`, `direction`, `active`).
-  - `ruleId` field on `REP` entries, validated on `append`/`replay` (rule must exist, be active, and match `delta` direction).
+*(Entry and runtime schemas for Rulesets and Dimensions are declared in `engine/`; the validation and lifecycle rules below remain to be implemented in `.cpp`.)*
 
-### Category Profiling (Optional Qualitative Traits)
-- **Purpose:** Allow owners/admins to rate subjects (`1–5` stars, or `0` for unrated) across qualitative categories (e.g., *Creativity*, *Hard-working*, *Carelessness*) with `POSITIVE` (`↑`) or `NEGATIVE` (`↓`) display polarity.
-- **Separation from Leaderboard:** Category ratings **do not** affect the numeric leaderboard score or `A–E` grade, keeping leaderboard rankings free of subjective rating bias.
-- **Planned Semantics:**
-  - **Optional:** Projects may have zero categories; unrated categories display as unrated (`0` / `—`).
-  - **Latest-value-wins (no time expiration):** Updated via append-only `CATEGORY_RATE` entries (preserving full audit history of who rated what and when without clock-dependent state).
+### Rulesets (`REP` Validation)
+- Require at least one `POSITIVE` or `NEGATIVE` ruleset before `REP` entries can be recorded.
+- Validate on `append`/`replay` that the referenced `rid` exists, is `active`, and its `polarity` matches `Delta` (`-1` / `+1`).
+
+### Dimensions (`RATE` & Cooldown Validation)
+- **Eager initialization:** On `DIMENSION_CREATE` and `SUBJECT_CREATE`, pre-populate `{ did: 0.0 }` in `SubjectsOBJ::ratings` (`0.0` = unrated) and `{ did: [] }` in `dimHist` under the dimension's polarity.
+- **Magnitude & polarity check:** Validate that `Rate::_03_magnitude` (`-5..-1` or `1..5`, excluding `0`) matches the target dimension's `polarity`.
+- **Cooldowns & clock-tampering checks:**
+  - Enforce `GENESIS.settings.cooldown >= 86400000` (24 hours) on `create()` and `replay()`, and keep `cooldown` immutable (rejected by `CONFIG_UPDATE`).
+  - Validate `RATE.expiryAt == RATE.timestamp + settings.cooldown` and enforce active signer + subject-dimension cooldowns (`Session::cooldowns`).
+  - Detect timestamp-decrement anomalies per author during `replay()`.
+  - Future: allow customizable `cooldown` (with an upper-bound cap) in `Project_Create` (`std::optional<timeMS_t>` defaulting to `86400000`).
 
 ---
 
 ## 3. Other Planned Engine / API Milestones
 
-- **Enum ↔ String Conversion Helpers:** Add `toString()` / `fromString()` helpers for `Mode` (`"STANDARD"`, `"LEDGER"`), `Role`, `Rank` (`A`–`E`), `Polarity`, and `Entry` during `.cpp` JSON serialization, `replay()`, and UI display formatting.
+- **Enum ↔ String / Int Conversion Helpers:** Add `toString()` / `fromString()` helpers for `Mode` (`"STANDARD"`, `"LEDGER"`), `Role`, `Rank` (`A`–`E`), `Polarity`, and `Entry`, plus validated `static_cast<std::int8_t>` serialization for `Delta` and `Magnitude`.
 - **Role & Lifecycle Implementation:** Implement `SB_User` / `LB_User` (`Owner`, `Admin`, `Subject`, `rename`) and `StandardBase` / `LedgerBase` (`archive`, `unarchive` enforcing the two-archive lifetime rule).
 - **Cryptographic Layer:** Finalize C++ libraries for SHA-256 + Ed25519 (Ledger mode) and password hashing (Standard mode).
 - **Persistence, Replay & Chain-Locking:** Implement `.repx` JSON serialization, `Project::open` history replay into `Runtime`, `Entries` staging (`append`, `pop`, `save`, `discard`), and automatic `TAIL` appending on Ledger save.
