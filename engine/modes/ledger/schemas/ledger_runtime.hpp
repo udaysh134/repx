@@ -3,6 +3,7 @@
 #include <vector>
 #include <string>
 #include <optional>
+#include <unordered_map>
 
 #include "aliases.hpp"
 #include "ledger_entries.hpp"
@@ -16,8 +17,14 @@ struct LedgerRuntime {
     };
 
     struct Session {
-        bool locked;
-        std::optional<userID_t> uid;
+        struct Auth {
+            bool locked;
+            std::optional<userID_t> uid;
+        } auth;
+        struct Cooldowns {
+            std::unordered_map<userID_t, timeMS_t> signers;
+            std::unordered_map<userID_t, std::unordered_map<dimID_t, timeMS_t>> subjects;
+        } cooldowns;
     };
 
     struct Meta {
@@ -34,7 +41,7 @@ struct LedgerRuntime {
             keyPair_t pubKey;
         } owner;
         struct Settings {
-            // Empty, as the schema itself is not yet decided
+            timeMS_t cooldown;
         } settings;
         timeMS_t createdAt;
         timeMS_t modifiedAt;
@@ -48,11 +55,16 @@ struct LedgerRuntime {
         bool active;
         struct Actions {
             std::vector<entryID_t> sysActs;
-            struct DatActs {
+            struct RepActs {
                 std::vector<entryID_t> positive;
                 std::vector<entryID_t> negative;
-            } datActs;
+            } repActs;
+            struct DimActs {
+                std::vector<entryID_t> positive;
+                std::vector<entryID_t> negative;
+            } dimActs;
             reps_t repsGiven;
+            count_t ratingsGiven;
         } actions;
         userID_t author;
         timeMS_t createdAt;
@@ -71,22 +83,38 @@ struct LedgerRuntime {
         std::optional<timeMS_t> lastUsedAt;
     };
 
+    struct DimensionsOBJ {
+        dimID_t did;
+        LedgerConstant::Polarity polarity;
+        std::string title;
+        std::string description;
+        bool active;
+        userID_t author;
+        timeMS_t createdAt;
+        std::optional<timeMS_t> lastUsedAt;
+    };
+
     struct SubjectsOBJ {
         userID_t uid;
         std::string name;
-        struct Score {
+        struct Reps {
             score_t current;
             score_t lowest;
             score_t highest;
-        } score;
+        } reps;
+        std::unordered_map<dimID_t, rating_t> ratings;
         LedgerConstant::Rank rank;
         bool active;
         struct History {
             std::vector<entryID_t> sysHist;
-            struct DatHist {
+            struct RepHist {
                 std::vector<entryID_t> positive;
                 std::vector<entryID_t> negative;
-            } datHist;
+            } repHist;
+            struct DimHist {
+                std::unordered_map<dimID_t, std::vector<entryID_t>> positive;
+                std::unordered_map<dimID_t, std::vector<entryID_t>> negative;
+            } dimHist;
         } history;
         userID_t author;
         timeMS_t createdAt;
@@ -114,12 +142,26 @@ struct LedgerRuntime {
                 count_t dead;
             } negative;
         } rulesets;
+        struct Dimensions {
+            struct Positive {
+                count_t active;
+                count_t dead;
+            } positive;
+            struct Negative {
+                count_t active;
+                count_t dead;
+            } negative;
+        } dimensions;
         struct Entries {
             count_t sysEntries;
-            struct DatEntries {
+            struct RepEntries {
                 count_t positive;
                 count_t negative;
-            } datEntries;
+            } repEntries;
+            struct DimEntries {
+                count_t positive;
+                count_t negative;
+            } dimEntries;
             count_t ownerEntries;
             count_t adminEntries;
         } entries;
@@ -132,6 +174,7 @@ struct LedgerRuntime {
     Meta meta;
     std::vector<SignersOBJ> signers;
     std::vector<RulesetsOBJ> rulesets;
+    std::vector<DimensionsOBJ> dimensions;
     std::vector<SubjectsOBJ> subjects;
     Stats stats;
     std::vector<LedgerEntry::Variants> entries;

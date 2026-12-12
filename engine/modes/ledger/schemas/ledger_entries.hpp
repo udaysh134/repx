@@ -43,9 +43,12 @@ class LedgerEntry final {
                         std::string _02_name;
                         keyPair_t _03_pubKey;
                     } _08_owner;
-                    hash_t _09_prevHash;
-                    hash_t _10_hash;
-                    sig_t _11_sig;
+                    struct Settings {
+                        timeMS_t _01_cooldown;
+                    } _09_settings;
+                    hash_t _10_prevHash;
+                    hash_t _11_hash;
+                    sig_t _12_sig;
                 };
         };
 
@@ -196,6 +199,72 @@ class LedgerEntry final {
                 };
         };
 
+        struct DimensionCreate {
+            public:
+                LedgerConstant::Polarity _01_polarity;
+                std::string _02_title;
+                std::string _03_description;
+
+            private:
+                FRIEND_CLASSES_LEDGER_ENTRY
+
+                struct Internal {
+                    entryID_t _01_id;
+                    timeMS_t _02_timestamp;
+                    LedgerConstant::Entry _03_type;
+                    dimID_t _04_did;
+                    LedgerConstant::Polarity _05_polarity;
+                    std::string _06_title;
+                    std::string _07_description;
+                    userID_t _08_author;
+                    hash_t _09_prevHash;
+                    hash_t _10_hash;
+                    sig_t _11_sig;
+                };
+        };
+
+        struct DimensionDeactivate {
+            public:
+                dimID_t _01_target;
+                std::optional<std::string> _02_reason;
+
+            private:
+                FRIEND_CLASSES_LEDGER_ENTRY
+
+                struct Internal {
+                    entryID_t _01_id;
+                    timeMS_t _02_timestamp;
+                    LedgerConstant::Entry _03_type;
+                    dimID_t _04_target;
+                    std::optional<std::string> _05_reason;
+                    userID_t _06_author;
+                    hash_t _07_prevHash;
+                    hash_t _08_hash;
+                    sig_t _09_sig;
+                };
+        };
+
+        struct DimensionReactivate {
+            public:
+                dimID_t _01_target;
+                std::optional<std::string> _02_reason;
+
+            private:
+                FRIEND_CLASSES_LEDGER_ENTRY
+
+                struct Internal {
+                    entryID_t _01_id;
+                    timeMS_t _02_timestamp;
+                    LedgerConstant::Entry _03_type;
+                    dimID_t _04_target;
+                    std::optional<std::string> _05_reason;
+                    userID_t _06_author;
+                    hash_t _07_prevHash;
+                    hash_t _08_hash;
+                    sig_t _09_sig;
+                };
+        };
+
         struct Rep {
             public:
                 userID_t _01_target;
@@ -211,11 +280,38 @@ class LedgerEntry final {
                     LedgerConstant::Entry _03_type;
                     userID_t _04_target;
                     ruleID_t _05_rid;
-                    std::optional<std::string> _06_reason;
-                    userID_t _07_author;
-                    hash_t _08_prevHash;
-                    hash_t _09_hash;
-                    sig_t _10_sig;
+                    delta_t _06_delta;
+                    std::optional<std::string> _07_reason;
+                    userID_t _08_author;
+                    hash_t _09_prevHash;
+                    hash_t _10_hash;
+                    sig_t _11_sig;
+                };
+        };
+
+        struct Rate {
+            public:
+                userID_t _01_target;
+                dimID_t _02_did;
+                magnitude_t _03_magnitude;
+                std::optional<std::string> _04_reason;
+
+            private:
+                FRIEND_CLASSES_LEDGER_ENTRY
+
+                struct Internal {
+                    entryID_t _01_id;
+                    timeMS_t _02_timestamp;
+                    LedgerConstant::Entry _03_type;
+                    userID_t _04_target;
+                    dimID_t _05_did;
+                    magnitude_t _06_magnitude;
+                    std::optional<std::string> _07_reason;
+                    userID_t _08_author;
+                    timeMS_t _09_expiryAt;
+                    hash_t _10_prevHash;
+                    hash_t _11_hash;
+                    sig_t _12_sig;
                 };
         };
 
@@ -431,7 +527,11 @@ class LedgerEntry final {
             RulesetCreate,
             RulesetDeactivate,
             RulesetReactivate,
+            DimensionCreate,
+            DimensionDeactivate,
+            DimensionReactivate,
             Rep,
+            Rate,
             AdminAssign,
             AdminRevoke,
             AdminRestore,

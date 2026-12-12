@@ -46,6 +46,9 @@ class StandardEntry final {
                             hash_t _02_hash;
                         } _03_auth;
                     } _08_owner;
+                    struct Settings {
+                        timeMS_t _01_cooldown;
+                    } _09_settings;
                 };
         };
 
@@ -163,6 +166,63 @@ class StandardEntry final {
                 };
         };
 
+        struct DimensionCreate {
+            public:
+                StandardConstant::Polarity _01_polarity;
+                std::string _02_title;
+                std::string _03_description;
+
+            private:
+                FRIEND_CLASSES_STANDARD_ENTRY
+
+                struct Internal {
+                    entryID_t _01_id;
+                    timeMS_t _02_timestamp;
+                    StandardConstant::Entry _03_type;
+                    dimID_t _04_did;
+                    StandardConstant::Polarity _05_polarity;
+                    std::string _06_title;
+                    std::string _07_description;
+                    userID_t _08_author;
+                };
+        };
+
+        struct DimensionDeactivate {
+            public:
+                dimID_t _01_target;
+                std::optional<std::string> _02_reason;
+
+            private:
+                FRIEND_CLASSES_STANDARD_ENTRY
+
+                struct Internal {
+                    entryID_t _01_id;
+                    timeMS_t _02_timestamp;
+                    StandardConstant::Entry _03_type;
+                    dimID_t _04_target;
+                    std::optional<std::string> _05_reason;
+                    userID_t _06_author;
+                };
+        };
+
+        struct DimensionReactivate {
+            public:
+                dimID_t _01_target;
+                std::optional<std::string> _02_reason;
+
+            private:
+                FRIEND_CLASSES_STANDARD_ENTRY
+
+                struct Internal {
+                    entryID_t _01_id;
+                    timeMS_t _02_timestamp;
+                    StandardConstant::Entry _03_type;
+                    dimID_t _04_target;
+                    std::optional<std::string> _05_reason;
+                    userID_t _06_author;
+                };
+        };
+
         struct Rep {
             public:
                 userID_t _01_target;
@@ -178,8 +238,32 @@ class StandardEntry final {
                     StandardConstant::Entry _03_type;
                     userID_t _04_target;
                     ruleID_t _05_rid;
-                    std::optional<std::string> _06_reason;
-                    userID_t _07_author;
+                    delta_t _06_delta;
+                    std::optional<std::string> _07_reason;
+                    userID_t _08_author;
+                };
+        };
+
+        struct Rate {
+            public:
+                userID_t _01_target;
+                dimID_t _02_did;
+                magnitude_t _03_magnitude;
+                std::optional<std::string> _04_reason;
+
+            private:
+                FRIEND_CLASSES_STANDARD_ENTRY
+
+                struct Internal {
+                    entryID_t _01_id;
+                    timeMS_t _02_timestamp;
+                    StandardConstant::Entry _03_type;
+                    userID_t _04_target;
+                    dimID_t _05_did;
+                    magnitude_t _06_magnitude;
+                    std::optional<std::string> _07_reason;
+                    userID_t _08_author;
+                    timeMS_t _09_expiryAt;
                 };
         };
 
@@ -376,7 +460,11 @@ class StandardEntry final {
             RulesetCreate,
             RulesetDeactivate,
             RulesetReactivate,
+            DimensionCreate,
+            DimensionDeactivate,
+            DimensionReactivate,
             Rep,
+            Rate,
             AdminAssign,
             AdminRevoke,
             AdminRestore,
